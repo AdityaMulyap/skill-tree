@@ -1,0 +1,1964 @@
+{
+ "updated": "2026-11-12",
+ "groups": {
+  "found": "Foundations",
+  "ml": "Classical ML",
+  "dl": "Deep learning",
+  "trunk": "The trunk",
+  "cv": "Computer vision",
+  "nlp": "NLP and LLMs",
+  "gen": "Generative models",
+  "rl": "Reinforcement learning",
+  "ship": "Shipping models",
+  "meet": "Where branches meet"
+ },
+ "tiers": [
+  {
+   "name": "Foundations"
+  },
+  {
+   "name": "Classical machine learning"
+  },
+  {
+   "name": "Deep learning"
+  },
+  {
+   "name": "Trunk: attention and the transformer",
+   "hub": true
+  },
+  {
+   "name": "Branches",
+   "branches": [
+    "cv",
+    "nlp",
+    "gen",
+    "rl",
+    "ship"
+   ]
+  },
+  {
+   "name": "Where branches meet"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "py",
+   "name": "Python",
+   "tier": 0,
+   "group": "found",
+   "hours": 40,
+   "pre": [],
+   "what": "The language almost all AI work is written in.",
+   "ideas": [
+    "Variables, functions, loops",
+    "Lists and dictionaries",
+    "Reading files",
+    "Installing packages and using notebooks"
+   ],
+   "fromList": [],
+   "watch": [
+    {
+     "title": "Learn Python - Full Course for Beginners (freeCodeCamp)",
+     "url": "https://www.youtube.com/watch?v=rfscVS0vtbw"
+    }
+   ],
+   "readOrDo": [
+    "CS50P, Harvard's intro to Python",
+    "Kaggle Learn: Python"
+   ],
+   "project": "Write a script that reads a CSV file and prints summary numbers."
+  },
+  {
+   "id": "la",
+   "name": "Linear algebra",
+   "tier": 0,
+   "group": "found",
+   "hours": 15,
+   "pre": [],
+   "what": "Models store data and weights as vectors and matrices. This is the math of how they combine.",
+   "ideas": [
+    "Vectors and matrices",
+    "Dot product",
+    "Matrix multiplication",
+    "A feel for what a transformation does"
+   ],
+   "fromList": [],
+   "watch": [
+    {
+     "title": "Essence of linear algebra (3Blue1Brown playlist)",
+     "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab"
+    }
+   ],
+   "readOrDo": [],
+   "project": "Multiply two small matrices by hand, then check the answer with NumPy."
+  },
+  {
+   "id": "calc",
+   "name": "Calculus",
+   "tier": 0,
+   "group": "found",
+   "hours": 10,
+   "pre": [],
+   "what": "Training a model means following a slope downhill. Derivatives give you the slope.",
+   "ideas": [
+    "Derivatives",
+    "The chain rule",
+    "Gradients",
+    "Partial derivatives"
+   ],
+   "fromList": [],
+   "watch": [
+    {
+     "title": "Essence of calculus (3Blue1Brown playlist)",
+     "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr"
+    }
+   ],
+   "readOrDo": [],
+   "project": "Code gradient descent to find the minimum of y = (x - 3) squared."
+  },
+  {
+   "id": "prob",
+   "name": "Probability and statistics",
+   "tier": 0,
+   "group": "found",
+   "hours": 20,
+   "pre": [],
+   "what": "Models output probabilities and learn from noisy data.",
+   "ideas": [
+    "Distributions",
+    "Mean and variance",
+    "Conditional probability and Bayes rule",
+    "Sampling"
+   ],
+   "fromList": [],
+   "watch": [
+    {
+     "title": "Statistics Fundamentals (StatQuest playlist)",
+     "url": "https://www.youtube.com/playlist?list=PLblh5JKOoLUK0FLuzwntyYI10UQFUhsY9"
+    },
+    {
+     "title": "The Main Ideas behind Probability Distributions (StatQuest)",
+     "url": "https://www.youtube.com/watch?v=oI3hZJqXJuc"
+    }
+   ],
+   "readOrDo": [
+    "Khan Academy: Statistics and Probability"
+   ],
+   "project": "Simulate 10,000 coin flips and plot the results."
+  },
+  {
+   "id": "data",
+   "name": "Data wrangling",
+   "tier": 1,
+   "group": "ml",
+   "hours": 15,
+   "pre": [
+    "py"
+   ],
+   "what": "Load, clean, and look at data before you model it.",
+   "ideas": [
+    "NumPy arrays",
+    "pandas tables",
+    "Plotting",
+    "Handling missing values"
+   ],
+   "fromList": [],
+   "watch": [
+    {
+     "title": "Complete Python Pandas Data Science Tutorial (Keith Galli)",
+     "url": "https://www.youtube.com/watch?v=2uvysYbKdjM"
+    }
+   ],
+   "readOrDo": [
+    "Kaggle Learn: Pandas",
+    "NumPy quickstart guide"
+   ],
+   "project": "Load a public dataset, clean it, and make 3 charts."
+  },
+  {
+   "id": "sup",
+   "name": "Supervised learning",
+   "tier": 1,
+   "group": "ml",
+   "hours": 30,
+   "pre": [
+    "data",
+    "la",
+    "calc",
+    "prob"
+   ],
+   "what": "Learn a mapping from inputs to labels using examples.",
+   "ideas": [
+    "Linear and logistic regression",
+    "Decision trees and random forests",
+    "Loss functions",
+    "Gradient descent"
+   ],
+   "fromList": [
+    {
+     "title": "CS229 2018, Lectures 1 to 9: regression, logistic regression, GLMs, SVMs, kernels, decision trees",
+     "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU"
+    },
+    {
+     "title": "CS229 Spring 2026, Lecture 1: Introduction",
+     "url": "https://www.youtube.com/watch?v=DATnpGoGhM8"
+    },
+    {
+     "title": "CS231N 2025, Lectures 2 to 3: linear classifiers, regularization, optimization",
+     "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16"
+    },
+    {
+     "title": "CS229 Spring 2026, Lectures 2 to 5: supervised learning setup, weighted least squares, GLMs, Gaussian discriminant analysis",
+     "url": "https://www.youtube.com/playlist?list=PLaqpC4kq8Gpw"
+    }
+   ],
+   "watch": [
+    {
+     "title": "A Gentle Introduction to Machine Learning (StatQuest)",
+     "url": "https://www.youtube.com/watch?v=Gv9_4yMHFhI"
+    },
+    {
+     "title": "Stanford CS229: Machine Learning, Andrew Ng (playlist)",
+     "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU"
+    }
+   ],
+   "readOrDo": [
+    "Andrew Ng: Machine Learning Specialization",
+    "scikit-learn tutorials"
+   ],
+   "project": "Predict house prices on a Kaggle starter dataset."
+  },
+  {
+   "id": "eval",
+   "name": "Model evaluation",
+   "tier": 1,
+   "group": "ml",
+   "hours": 10,
+   "pre": [
+    "sup"
+   ],
+   "what": "How to tell whether a model works or only memorized the training data.",
+   "ideas": [
+    "Train, validation, and test splits",
+    "Overfitting",
+    "Precision and recall",
+    "Cross-validation"
+   ],
+   "fromList": [
+    {
+     "title": "CS229 2018, Lecture 8: data splits, models, cross-validation; Lecture 12: debugging ML models",
+     "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU"
+    },
+    {
+     "title": "CS229 Spring 2026, Lecture 6: Dataset Split, ML Advice",
+     "url": "https://www.youtube.com/watch?v=llnEgyyuYkQ"
+    }
+   ],
+   "watch": [
+    {
+     "title": "Machine Learning Fundamentals: Cross Validation (StatQuest)",
+     "url": "https://www.youtube.com/watch?v=fSytzGwwBVw"
+    },
+    {
+     "title": "Machine Learning Fundamentals: The Confusion Matrix (StatQuest)",
+     "url": "https://www.youtube.com/watch?v=Kdsp6soqA7o"
+    }
+   ],
+   "readOrDo": [
+    "Kaggle Learn: Intro to Machine Learning",
+    "scikit-learn model evaluation guide"
+   ],
+   "project": "Take your last model and report precision, recall, and a confusion matrix."
+  },
+  {
+   "id": "unsup",
+   "name": "Unsupervised learning",
+   "tier": 1,
+   "group": "ml",
+   "hours": 10,
+   "pre": [
+    "sup"
+   ],
+   "what": "Find structure in data that has no labels.",
+   "ideas": [
+    "k-means clustering",
+    "PCA",
+    "Embeddings as an idea"
+   ],
+   "fromList": [
+    {
+     "title": "CS229 2018, Lectures 13 to 16: EM, factor analysis, PCA, ICA",
+     "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU"
+    },
+    {
+     "title": "MIT 6.7960, Lec 11 to 13: representation learning",
+     "url": "https://www.youtube.com/playlist?list=PLUl4u3cNGP63URZnh5iqBzDTDYPUTQT-8"
+    },
+    {
+     "title": "CS231N 2025, Lecture 12: self-supervised learning",
+     "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16"
+    },
+    {
+     "title": "CS229 Spring 2026, Lectures 9, 10 and 12: k-means and GMM, EM and PCA, representation learning",
+     "url": "https://www.youtube.com/playlist?list=PLaqpC4kq8Gpw"
+    }
+   ],
+   "watch": [
+    {
+     "title": "K-means clustering (StatQuest)",
+     "url": "https://www.youtube.com/watch?v=4b5d3muPQmA"
+    },
+    {
+     "title": "StatQuest playlists (see PCA)",
+     "url": "https://www.youtube.com/@statquest/playlists"
+    }
+   ],
+   "readOrDo": [
+    "scikit-learn clustering and decomposition guides",
+    "StatQuest on PCA"
+   ],
+   "project": "Cluster a dataset with k-means and plot it in 2D with PCA.",
+   "note": "Its modern form is self-supervised learning: the model makes its own labels from raw data. That is how language models and vision models such as DINO are pretrained, so you meet this idea again in the branches."
+  },
+  {
+   "id": "nn",
+   "name": "Neural networks and backprop",
+   "tier": 2,
+   "group": "dl",
+   "hours": 20,
+   "pre": [
+    "sup",
+    "eval"
+   ],
+   "what": "Layers of simple units that learn by passing errors backward.",
+   "ideas": [
+    "Neurons, layers, activations",
+    "Forward pass and loss",
+    "Backpropagation",
+    "Optimizers: SGD and Adam"
+   ],
+   "fromList": [
+    {
+     "title": "MIT Introduction to Deep Learning | 6.S191",
+     "url": "https://www.youtube.com/watch?v=II4giR4vOOo"
+    },
+    {
+     "title": "MIT 6.7960, Lec 01 to 02: intro, how to train a neural net",
+     "url": "https://www.youtube.com/playlist?list=PLUl4u3cNGP63URZnh5iqBzDTDYPUTQT-8"
+    },
+    {
+     "title": "CS229 2018, Lectures 10 to 11: neural networks, backprop",
+     "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU"
+    },
+    {
+     "title": "CS231N 2025, Lecture 4: neural networks and backpropagation",
+     "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16"
+    },
+    {
+     "title": "CS229 Spring 2026, Lectures 7 to 8: neural networks, backprop",
+     "url": "https://www.youtube.com/playlist?list=PLaqpC4kq8Gpw"
+    }
+   ],
+   "watch": [
+    {
+     "title": "Neural networks (3Blue1Brown playlist)",
+     "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDNU6R1_67000Dx_ZCJB-3pi"
+    },
+    {
+     "title": "Neural Networks: Zero to Hero (Karpathy playlist, start with micrograd)",
+     "url": "https://www.youtube.com/playlist?list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ"
+    }
+   ],
+   "readOrDo": [],
+   "project": "Build a tiny network from scratch that learns XOR."
+  },
+  {
+   "id": "torch",
+   "name": "PyTorch training loop",
+   "tier": 2,
+   "group": "dl",
+   "hours": 20,
+   "pre": [
+    "nn"
+   ],
+   "what": "The standard tool for building and training networks.",
+   "ideas": [
+    "Tensors and autograd",
+    "Dataset and DataLoader",
+    "The training loop",
+    "Using a GPU and saving models"
+   ],
+   "fromList": [
+    {
+     "title": "MIT 6.7960: PyTorch Tutorial (last video in the playlist)",
+     "url": "https://www.youtube.com/playlist?list=PLUl4u3cNGP63URZnh5iqBzDTDYPUTQT-8"
+    }
+   ],
+   "watch": [
+    {
+     "title": "PyTorch for Deep Learning & Machine Learning, full course (Daniel Bourke)",
+     "url": "https://www.youtube.com/watch?v=V_xro1bcAuA"
+    }
+   ],
+   "readOrDo": [
+    "PyTorch tutorials: Learn the Basics",
+    "fast.ai: Practical Deep Learning for Coders"
+   ],
+   "project": "Train a classifier on MNIST digits to over 97% accuracy."
+  },
+  {
+   "id": "cnn",
+   "name": "Convolutional networks",
+   "tier": 2,
+   "group": "dl",
+   "hours": 15,
+   "pre": [
+    "torch"
+   ],
+   "what": "Networks built for images. Small filters slide across the picture and detect edges, then shapes, then objects.",
+   "ideas": [
+    "Convolution and pooling",
+    "Feature maps",
+    "ResNet and skip connections",
+    "Batch normalization"
+   ],
+   "fromList": [
+    {
+     "title": "CS231n 2017, Lecture 1: Introduction to CNNs for Visual Recognition",
+     "url": "https://www.youtube.com/watch?v=vT1JzLTH4G4"
+    },
+    {
+     "title": "CS231N 2025, Lectures 5 to 6: image classification with CNNs, CNN architectures",
+     "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16"
+    },
+    {
+     "title": "MIT 6.S191: Convolutional Neural Networks",
+     "url": "https://www.youtube.com/playlist?list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI"
+    },
+    {
+     "title": "MIT 6.7960, Lec 04: architectures, grids",
+     "url": "https://www.youtube.com/playlist?list=PLUl4u3cNGP63URZnh5iqBzDTDYPUTQT-8"
+    }
+   ],
+   "watch": [
+    {
+     "title": "But what is a convolution? (3Blue1Brown)",
+     "url": "https://www.youtube.com/watch?v=KuXjwB4LzSA"
+    },
+    {
+     "title": "CS231n 2017, Lecture 5: Convolutional Neural Networks",
+     "url": "https://www.youtube.com/watch?v=bNb2fEVKeEo"
+    }
+   ],
+   "readOrDo": [
+    "Stanford CS231n lectures and notes"
+   ],
+   "project": "Train a small CNN on CIFAR-10.",
+   "note": "This is the door to computer vision. You can start the vision branch from here, before you learn transformers."
+  },
+  {
+   "id": "seq",
+   "name": "Sequence models",
+   "tier": 2,
+   "group": "dl",
+   "hours": 8,
+   "pre": [
+    "torch"
+   ],
+   "what": "RNNs and LSTMs read text one step at a time. They came before transformers and show why attention was needed.",
+   "ideas": [
+    "RNN and LSTM",
+    "Vanishing gradients",
+    "Encoder and decoder"
+   ],
+   "fromList": [
+    {
+     "title": "MIT 6.S191: Recurrent Neural Networks, Transformers, and Attention",
+     "url": "https://www.youtube.com/playlist?list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI"
+    },
+    {
+     "title": "CS231N 2025, Lecture 7: recurrent neural networks",
+     "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16"
+    },
+    {
+     "title": "MIT 6.7960, Lec 10: architectures, memory",
+     "url": "https://www.youtube.com/playlist?list=PLUl4u3cNGP63URZnh5iqBzDTDYPUTQT-8"
+    }
+   ],
+   "watch": [
+    {
+     "title": "Recurrent Neural Networks (RNNs), Clearly Explained (StatQuest)",
+     "url": "https://www.youtube.com/watch?v=AsNTP8Kwu80"
+    },
+    {
+     "title": "Long Short-Term Memory (LSTM), Clearly Explained (StatQuest)",
+     "url": "https://www.youtube.com/watch?v=YCzL96nL7j0"
+    }
+   ],
+   "readOrDo": [
+    "Karpathy: The Unreasonable Effectiveness of Recurrent Neural Networks",
+    "Stanford CS224n lectures on RNNs"
+   ],
+   "project": "Train a character-level RNN that generates names.",
+   "note": "Learn the ideas and move on. Few new systems are built on these."
+  },
+  {
+   "id": "attn",
+   "name": "Attention",
+   "tier": 3,
+   "group": "trunk",
+   "hours": 8,
+   "pre": [
+    "seq"
+   ],
+   "what": "Lets every item in a sequence look at every other item and decide what matters.",
+   "ideas": [
+    "Queries, keys, values",
+    "Self-attention",
+    "Multi-head attention",
+    "Why it runs in parallel and RNNs do not"
+   ],
+   "fromList": [
+    {
+     "title": "CS231N 2025, Lecture 8: attention and transformers",
+     "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16"
+    },
+    {
+     "title": "CME295, Lecture 1: Transformer",
+     "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rOCXd21gf0CF4xr35yINeOy"
+    },
+    {
+     "title": "CME295 Autumn 2026, Lecture 1 - Transformers",
+     "url": "https://www.youtube.com/watch?v=114i2Kz-LZA"
+    }
+   ],
+   "watch": [
+    {
+     "title": "Attention in transformers, visually explained (3Blue1Brown)",
+     "url": "https://www.youtube.com/watch?v=eMlx5fFNoYc"
+    },
+    {
+     "title": "Attention for Neural Networks, Clearly Explained (StatQuest)",
+     "url": "https://www.youtube.com/watch?v=PSs6nxngL6k"
+    }
+   ],
+   "readOrDo": [
+    "Jay Alammar: The Illustrated Transformer",
+    "The 2017 paper: Attention Is All You Need"
+   ],
+   "project": "Implement self-attention in about 20 lines of PyTorch."
+  },
+  {
+   "id": "tf",
+   "name": "Transformer",
+   "tier": 3,
+   "group": "trunk",
+   "hours": 20,
+   "pre": [
+    "attn"
+   ],
+   "hub": true,
+   "what": "A stack of attention layers. It is the shared engine under most modern AI.",
+   "ideas": [
+    "Positional encoding",
+    "Encoder vs decoder",
+    "Residual connections and layer norm",
+    "Why it scales with data and compute"
+   ],
+   "fromList": [
+    {
+     "title": "CME295, Lectures 1 to 2: Transformer, transformer-based models and tricks",
+     "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rOCXd21gf0CF4xr35yINeOy"
+    },
+    {
+     "title": "MIT 6.7960, Lec 08: architectures, transformers",
+     "url": "https://www.youtube.com/playlist?list=PLUl4u3cNGP63URZnh5iqBzDTDYPUTQT-8"
+    },
+    {
+     "title": "MIT 6.S087: How it works",
+     "url": "https://www.youtube.com/playlist?list=PLXV9Vh2jYcjbnv67sXNDJiO8MWLA3ZJKR"
+    },
+    {
+     "title": "CS229 Spring 2026, Lecture 14: Transformers, In-Context Learning",
+     "url": "https://www.youtube.com/watch?v=pwQ0l4hFCVI"
+    },
+    {
+     "title": "CME295 Autumn 2026, Lecture 1 - Transformers",
+     "url": "https://www.youtube.com/watch?v=114i2Kz-LZA"
+    }
+   ],
+   "watch": [
+    {
+     "title": "Let's build GPT: from scratch, in code, spelled out (Karpathy)",
+     "url": "https://www.youtube.com/watch?v=kCc8FmEb1nY"
+    },
+    {
+     "title": "Visualizing transformers and attention (3Blue1Brown talk)",
+     "url": "https://www.youtube.com/watch?v=KJtZARuO3JY"
+    },
+    {
+     "title": "Coding a Transformer from scratch on PyTorch (Umar Jamil)",
+     "url": "https://www.youtube.com/watch?v=ISNdQcPhsts"
+    }
+   ],
+   "readOrDo": [
+    "The Annotated Transformer"
+   ],
+   "project": "Follow Karpathy's video and train a tiny GPT on Shakespeare.",
+   "note": "Where it sits: it is a tool, not a field. Computer vision and NLP are fields. NLP uses it for language models, vision uses it for vision transformers, and image generation uses it inside diffusion models."
+  },
+  {
+   "id": "img",
+   "name": "Image basics and classical CV",
+   "tier": 4,
+   "group": "cv",
+   "hours": 10,
+   "pre": [
+    "cnn"
+   ],
+   "what": "How a picture becomes numbers a model can read, plus the hand-written filters people used before deep learning.",
+   "ideas": [
+    "Pixels, channels, tensors",
+    "Resizing, normalizing, augmentation",
+    "Classical filters: blur, Sobel, Canny edge detection",
+    "OpenCV and torchvision"
+   ],
+   "fromList": [
+    {
+     "title": "MIT 6.801 Machine Vision (classical, no deep learning): Lecture 11 edge detection, Lecture 12 blob analysis, Lecture 16 fast convolution",
+     "url": "https://www.youtube.com/playlist?list=PLUl4u3cNGP63pfpS1gV5P9tDxxL_e4W8O"
+    }
+   ],
+   "watch": [
+    {
+     "title": "OpenCV Course - Full Tutorial with Python (freeCodeCamp)",
+     "url": "https://www.youtube.com/watch?v=oXlwWbU8l2o"
+    },
+    {
+     "title": "Finding the Edges (Sobel Operator) - Computerphile",
+     "url": "https://www.youtube.com/watch?v=uihBwtPIBxM"
+    },
+    {
+     "title": "Canny Edge Detector - Computerphile",
+     "url": "https://www.youtube.com/watch?v=sRFM5IEqR2w"
+    }
+   ],
+   "readOrDo": [
+    "PyTorch torchvision tutorials",
+    "OpenCV-Python tutorials"
+   ],
+   "project": "Load 100 photos, apply 3 augmentations, then run Canny edge detection on them with OpenCV.",
+   "note": "Edge detection lives here. It is classical computer vision: fixed filters such as Sobel and Canny, with no training. The first layers of a CNN learn similar filters on their own."
+  },
+  {
+   "id": "cls",
+   "name": "Image classification",
+   "tier": 4,
+   "group": "cv",
+   "hours": 15,
+   "pre": [
+    "img"
+   ],
+   "what": "Label a whole image. The fastest way in is transfer learning: start from a pretrained model and retrain the last layers.",
+   "ideas": [
+    "Transfer learning",
+    "Pretrained ResNet",
+    "Fine-tuning",
+    "Choosing a learning rate"
+   ],
+   "fromList": [
+    {
+     "title": "MIT 6.S191: ML Applications, transfer learning (in the course playlist)",
+     "url": "https://www.youtube.com/playlist?list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI"
+    },
+    {
+     "title": "MIT 6.7960, Lec 18 to 19: transfer learning, models and data",
+     "url": "https://www.youtube.com/playlist?list=PLUl4u3cNGP63URZnh5iqBzDTDYPUTQT-8"
+    }
+   ],
+   "watch": [
+    {
+     "title": "Practical Deep Learning for Coders: Lesson 1 (fast.ai)",
+     "url": "https://www.youtube.com/watch?v=8SF_h3xF3cE"
+    },
+    {
+     "title": "Practical Deep Learning for Coders (fast.ai playlist)",
+     "url": "https://www.youtube.com/playlist?list=PLfYUBJiXbdtSvpQjSnJJ_PmDQB_VyT5iU"
+    }
+   ],
+   "readOrDo": [
+    "PyTorch transfer learning tutorial"
+   ],
+   "project": "Fine-tune a pretrained ResNet on 2 classes of your own photos."
+  },
+  {
+   "id": "det",
+   "name": "Object detection",
+   "tier": 4,
+   "group": "cv",
+   "hours": 20,
+   "pre": [
+    "cls"
+   ],
+   "what": "Find where objects are and draw boxes around them.",
+   "ideas": [
+    "Bounding boxes, IoU, mAP",
+    "The YOLO family",
+    "DETR, a transformer detector",
+    "Labeling your own data"
+   ],
+   "fromList": [
+    {
+     "title": "CS231N 2025, Lecture 9: object detection, image segmentation, visualizing",
+     "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16"
+    },
+    {
+     "title": "MIT 6.801 Machine Vision, Lecture 13: object detection, recognition, pose",
+     "url": "https://www.youtube.com/playlist?list=PLUl4u3cNGP63pfpS1gV5P9tDxxL_e4W8O"
+    }
+   ],
+   "watch": [
+    {
+     "title": "CS231n 2017, Lecture 11: Detection and Segmentation",
+     "url": "https://www.youtube.com/watch?v=nDPWywWRIRo"
+    }
+   ],
+   "readOrDo": [
+    "Ultralytics YOLO docs",
+    "Roboflow labeling tutorials"
+   ],
+   "project": "Label 200 images and train a YOLO model on them."
+  },
+  {
+   "id": "segm",
+   "name": "Segmentation",
+   "tier": 4,
+   "group": "cv",
+   "hours": 15,
+   "pre": [
+    "det"
+   ],
+   "what": "Label every pixel, so you get exact shapes instead of boxes.",
+   "ideas": [
+    "Semantic vs instance segmentation",
+    "U-Net",
+    "Mask R-CNN",
+    "Segment Anything (SAM)"
+   ],
+   "fromList": [
+    {
+     "title": "CS231N 2025, Lecture 9: object detection, image segmentation, visualizing",
+     "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16"
+    }
+   ],
+   "watch": [
+    {
+     "title": "CS231n 2017, Lecture 11: Detection and Segmentation",
+     "url": "https://www.youtube.com/watch?v=nDPWywWRIRo"
+    }
+   ],
+   "readOrDo": [
+    "Stanford CS231n lecture on detection and segmentation",
+    "Meta's Segment Anything demo and repo"
+   ],
+   "project": "Run SAM on your own images, then train a small U-Net."
+  },
+  {
+   "id": "vit",
+   "name": "Vision transformers",
+   "tier": 4,
+   "group": "cv",
+   "hours": 10,
+   "pre": [
+    "cls",
+    "tf"
+   ],
+   "what": "Cut an image into patches and feed them to a transformer like words in a sentence.",
+   "ideas": [
+    "Patches as tokens",
+    "ViT (2020)",
+    "Self-supervised pretraining such as DINO",
+    "When CNNs still win: small data and small devices"
+   ],
+   "fromList": [],
+   "watch": [
+    {
+     "title": "An Image is Worth 16x16 Words, paper explained (Yannic Kilcher)",
+     "url": "https://www.youtube.com/watch?v=TrdevFK_am4"
+    }
+   ],
+   "readOrDo": [
+    "The ViT paper: An Image Is Worth 16x16 Words",
+    "The timm library and Hugging Face vision docs"
+   ],
+   "project": "Fine-tune a pretrained ViT and compare it with your ResNet."
+  },
+  {
+   "id": "v3d",
+   "name": "3D vision",
+   "tier": 4,
+   "group": "cv",
+   "hours": 25,
+   "pre": [
+    "img"
+   ],
+   "what": "Rebuild a 3D scene from ordinary photos or video, then view it from any angle.",
+   "ideas": [
+    "Camera geometry and depth",
+    "Structure from motion: work out where each photo was taken (COLMAP)",
+    "NeRF (2020): a neural network stores the scene",
+    "Gaussian splatting (2023): millions of soft colored blobs that render fast"
+   ],
+   "fromList": [
+    {
+     "title": "CS231N 2025, Lecture 15: 3D vision",
+     "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16"
+    },
+    {
+     "title": "MIT 6.801 Machine Vision, Lectures 17 to 22: photogrammetry, rotations, binocular stereo, bundle adjustment",
+     "url": "https://www.youtube.com/playlist?list=PLUl4u3cNGP63pfpS1gV5P9tDxxL_e4W8O"
+    },
+    {
+     "title": "MIT 6.S191 (2020): Neural Rendering",
+     "url": "https://www.youtube.com/playlist?list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI"
+    }
+   ],
+   "watch": [
+    {
+     "title": "3D Gaussian Splatting! - Computerphile",
+     "url": "https://www.youtube.com/watch?v=VkIJbpdTujE"
+    }
+   ],
+   "readOrDo": [
+    "Nerfstudio docs",
+    "The paper: 3D Gaussian Splatting for Real-Time Radiance Field Rendering"
+   ],
+   "project": "Film an object for 1 minute and turn the video into a Gaussian splat with Nerfstudio.",
+   "note": "Gaussian splats live here. They are a method inside computer vision, not their own branch. The blobs are fitted to your photos with gradient descent, so your PyTorch skills carry over, but there is no CNN or transformer inside."
+  },
+  {
+   "id": "tok",
+   "name": "Tokens and embeddings",
+   "tier": 4,
+   "group": "nlp",
+   "hours": 8,
+   "pre": [
+    "tf"
+   ],
+   "what": "Text is split into tokens, and each token becomes a vector.",
+   "ideas": [
+    "Tokenization (BPE)",
+    "Embeddings",
+    "Context window",
+    "word2vec as history"
+   ],
+   "fromList": [],
+   "watch": [
+    {
+     "title": "Let's build the GPT Tokenizer (Karpathy)",
+     "url": "https://www.youtube.com/watch?v=zduSFxRajkE"
+    }
+   ],
+   "readOrDo": [
+    "Hugging Face course: tokenizers chapter"
+   ],
+   "project": "Tokenize a paragraph and count the tokens."
+  },
+  {
+   "id": "lm",
+   "name": "Pretrained language models",
+   "tier": 4,
+   "group": "nlp",
+   "hours": 15,
+   "pre": [
+    "tok"
+   ],
+   "what": "Transformers trained on huge amounts of text. BERT reads to understand. GPT writes one token at a time.",
+   "ideas": [
+    "Encoder models (BERT) vs decoder models (GPT)",
+    "Pretrain, then fine-tune",
+    "Next-token prediction",
+    "The Hugging Face Transformers library"
+   ],
+   "fromList": [
+    {
+     "title": "CME295, Lectures 3 to 4: transformers and LLMs, LLM training",
+     "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rOCXd21gf0CF4xr35yINeOy"
+    },
+    {
+     "title": "MIT 6.S191: Language Models and New Frontiers",
+     "url": "https://www.youtube.com/playlist?list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI"
+    },
+    {
+     "title": "MIT 6.7960, Lec 20 to 21: scaling laws, language models",
+     "url": "https://www.youtube.com/playlist?list=PLUl4u3cNGP63URZnh5iqBzDTDYPUTQT-8"
+    },
+    {
+     "title": "MIT 6.S087: ChatGPT and LLMs",
+     "url": "https://www.youtube.com/playlist?list=PLXV9Vh2jYcjbnv67sXNDJiO8MWLA3ZJKR"
+    },
+    {
+     "title": "CS229 Spring 2026, Lecture 13: LLMs, Next-Word Prediction Loss",
+     "url": "https://www.youtube.com/watch?v=lNTajqxxOn4"
+    },
+    {
+     "title": "CME295 Autumn 2026, Lectures 2 to 3: Large Language Models, LLM training",
+     "url": "https://www.youtube.com/playlist?list=PLakGfbKCei80"
+    }
+   ],
+   "watch": [
+    {
+     "title": "[1hr Talk] Intro to Large Language Models (Karpathy)",
+     "url": "https://www.youtube.com/watch?v=zjkBMFhNj_g"
+    },
+    {
+     "title": "Deep Dive into LLMs like ChatGPT (Karpathy)",
+     "url": "https://www.youtube.com/watch?v=7xTGNNLPyMI"
+    },
+    {
+     "title": "Stanford CS336: Language Modeling from Scratch, Spring 2026 (playlist, 18 lectures)",
+     "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rMqXOcazWaTUHhq-yembLCV"
+    }
+   ],
+   "readOrDo": [
+    "Hugging Face course",
+    "Stanford CS224n"
+   ],
+   "project": "Use a Hugging Face pipeline to classify sentiment in 10 sentences."
+  },
+  {
+   "id": "ft",
+   "name": "Fine-tuning",
+   "tier": 4,
+   "group": "nlp",
+   "hours": 15,
+   "pre": [
+    "lm"
+   ],
+   "what": "Adapt a pretrained model to your own data.",
+   "ideas": [
+    "Full fine-tuning vs LoRA",
+    "Building a labeled dataset",
+    "Evaluating the result",
+    "When not to fine-tune"
+   ],
+   "fromList": [
+    {
+     "title": "CME295, Lecture 5: LLM tuning",
+     "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rOCXd21gf0CF4xr35yINeOy"
+    },
+    {
+     "title": "CME295 Autumn 2026, Lecture 4 - Reinforcement Learning with LLMs",
+     "url": "https://www.youtube.com/watch?v=3Vaj0Oka_t4"
+    },
+    {
+     "title": "CMU AI Agents 2026: 8. Supervised Fine Tuning",
+     "url": "https://www.youtube.com/watch?v=O3HSU0AoILc"
+    }
+   ],
+   "watch": [
+    {
+     "title": "LoRA: Low-Rank Adaptation, explained visually + PyTorch code (Umar Jamil)",
+     "url": "https://www.youtube.com/watch?v=PXWYUTMt-AU"
+    },
+    {
+     "title": "LLM Fine-Tuning Course – From Supervised FT to RLHF, LoRA, and Multimodal (freeCodeCamp, 12 hours)",
+     "url": "https://www.youtube.com/watch?v=CcrC5zSv1iA"
+    }
+   ],
+   "readOrDo": [
+    "Hugging Face course: fine-tuning chapter",
+    "Hugging Face PEFT docs"
+   ],
+   "project": "Fine-tune a small BERT model to classify your own text."
+  },
+  {
+   "id": "post",
+   "name": "Post-training: RLHF and reasoning",
+   "tier": 4,
+   "group": "nlp",
+   "hours": 15,
+   "pre": [
+    "ft",
+    "mdp"
+   ],
+   "what": "Turn a pretrained model into a chat assistant or a reasoning model. First train it on human preferences, then on rewards it can check itself.",
+   "ideas": [
+    "Supervised fine-tuning on instructions",
+    "Reward models and RLHF with PPO",
+    "DPO: learn from preference pairs without RL",
+    "GRPO and RL with verifiable rewards, as in DeepSeek-R1"
+   ],
+   "fromList": [
+    {
+     "title": "CME295 Autumn 2026, Lecture 4 - Reinforcement Learning with LLMs",
+     "url": "https://www.youtube.com/watch?v=3Vaj0Oka_t4"
+    },
+    {
+     "title": "CME295 Autumn 2025, Lectures 5 to 6: LLM tuning, LLM reasoning",
+     "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rOCXd21gf0CF4xr35yINeOy"
+    },
+    {
+     "title": "CMU AI Agents 2026, Lectures 8 to 12: supervised fine-tuning, RL basics, advanced RL algorithms, RL systems",
+     "url": "https://www.youtube.com/playlist?list=PLSN0qpDfUvTM"
+    }
+   ],
+   "watch": [
+    {
+     "title": "Reinforcement Learning with Human Feedback (RLHF), Clearly Explained (StatQuest)",
+     "url": "https://www.youtube.com/watch?v=qPN_XZcJf_s"
+    },
+    {
+     "title": "Reinforcement Learning from Human Feedback explained with math derivations and the PyTorch code (Umar Jamil)",
+     "url": "https://www.youtube.com/watch?v=qGyFrqc34yc"
+    },
+    {
+     "title": "GRPO - Group Relative Policy Optimization - How DeepSeek trains reasoning models (Luis Serrano Academy)",
+     "url": "https://www.youtube.com/watch?v=XeUB4h1OO1g"
+    }
+   ],
+   "readOrDo": [
+    "Hugging Face TRL docs",
+    "The InstructGPT paper (2022) and the DeepSeek-R1 paper (2025)",
+    "Stanford CS336 Spring 2026, lectures 15 and 16 on post-training"
+   ],
+   "project": "Fine-tune a small instruct model with DPO on a public preference dataset using TRL, then compare its answers with the base model.",
+   "note": "Fine-tuning adapts a model to your data. This node is how chat assistants and reasoning models are made from a base model. It needs RL basics for the policy gradient idea."
+  },
+  {
+   "id": "llm",
+   "name": "Prompting",
+   "tier": 4,
+   "group": "nlp",
+   "hours": 8,
+   "pre": [
+    "lm"
+   ],
+   "what": "Get useful output from a large language model by writing clear instructions and examples.",
+   "ideas": [
+    "Clear instructions and roles",
+    "Few-shot prompting: put examples in the prompt",
+    "Structured output",
+    "Testing a prompt on many inputs"
+   ],
+   "fromList": [
+    {
+     "title": "CME295, Lecture 6: LLM reasoning; Lecture 8: LLM evaluation",
+     "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rOCXd21gf0CF4xr35yINeOy"
+    }
+   ],
+   "watch": [
+    {
+     "title": "A Hackers' Guide to Language Models (Jeremy Howard)",
+     "url": "https://www.youtube.com/watch?v=jkrNMKz9pWU"
+    }
+   ],
+   "readOrDo": [
+    "The prompt engineering guide in your model provider's docs",
+    "Build small projects end to end"
+   ],
+   "project": "Write one prompt that turns messy notes into a clean summary, then test it on 10 inputs.",
+   "note": "Shortcut: you can start here with only Python if your goal is to build apps. Come back for the theory later."
+  },
+  {
+   "id": "rag",
+   "name": "RAG",
+   "tier": 4,
+   "group": "nlp",
+   "hours": 10,
+   "pre": [
+    "llm"
+   ],
+   "what": "Retrieval-augmented generation. Fetch the relevant documents first, then let the model answer from them.",
+   "ideas": [
+    "Splitting documents into chunks",
+    "Embeddings and vector search",
+    "Putting retrieved text in the prompt",
+    "Checking answers against the sources"
+   ],
+   "fromList": [],
+   "watch": [
+    {
+     "title": "Local Retrieval Augmented Generation (RAG) from Scratch, step by step",
+     "url": "https://www.youtube.com/watch?v=qN_2fnOPY-M"
+    }
+   ],
+   "readOrDo": [
+    "LlamaIndex docs",
+    "LangChain docs"
+   ],
+   "project": "Build a chatbot that answers questions from your own PDF."
+  },
+  {
+   "id": "agent",
+   "name": "Agents",
+   "tier": 4,
+   "group": "nlp",
+   "hours": 12,
+   "pre": [
+    "llm"
+   ],
+   "what": "A language model that decides which tools to call and works in a loop until the task is done.",
+   "ideas": [
+    "Tool use, also called function calling",
+    "The plan, act, observe loop",
+    "Memory and context",
+    "Guardrails and testing"
+   ],
+   "fromList": [
+    {
+     "title": "CMU AI Agents 2026: 1. What are Agents and How Do They Work? (1h08)",
+     "url": "https://www.youtube.com/watch?v=UwfjzyLnvMg"
+    },
+    {
+     "title": "CME295, Lecture 7: agentic LLMs",
+     "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rOCXd21gf0CF4xr35yINeOy"
+    },
+    {
+     "title": "CMU AI Agents 2026, Lectures 2 to 7: tool use, long context, memory and skills, planning and multi-agent coordination, coding agents, computer use agents",
+     "url": "https://www.youtube.com/playlist?list=PLSN0qpDfUvTM"
+    },
+    {
+     "title": "CMU AI Agents 2026: 13. Agentic Safety",
+     "url": "https://www.youtube.com/watch?v=Mbonnq-PUGM"
+    }
+   ],
+   "watch": [
+    {
+     "title": "What's next for AI agentic workflows (Andrew Ng, Sequoia)",
+     "url": "https://www.youtube.com/watch?v=sal78ACtGTc"
+    }
+   ],
+   "readOrDo": [
+    "Anthropic: Building Effective Agents",
+    "Model Context Protocol docs"
+   ],
+   "project": "Give a model 2 tools, a search and a calculator, and let it answer a multi-step question."
+  },
+  {
+   "id": "vae",
+   "name": "Autoencoders and VAEs",
+   "tier": 4,
+   "group": "gen",
+   "hours": 10,
+   "pre": [
+    "cnn"
+   ],
+   "what": "Squeeze data into a small code and rebuild it. This is the idea behind latent spaces.",
+   "ideas": [
+    "Encoder and decoder",
+    "Latent space",
+    "Variational autoencoders"
+   ],
+   "fromList": [
+    {
+     "title": "MIT 6.S191: Deep Generative Modeling",
+     "url": "https://www.youtube.com/playlist?list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI"
+    },
+    {
+     "title": "MIT 6.7960, Lec 14 to 16: generative models",
+     "url": "https://www.youtube.com/playlist?list=PLUl4u3cNGP63URZnh5iqBzDTDYPUTQT-8"
+    },
+    {
+     "title": "CS231N 2025, Lectures 13 to 14: generative models 1 and 2",
+     "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16"
+    }
+   ],
+   "watch": [
+    {
+     "title": "Variational Autoencoders (Arxiv Insights)",
+     "url": "https://www.youtube.com/watch?v=9zKuYvjFFS8"
+    },
+    {
+     "title": "CS231n 2017, Lecture 13: Generative Models",
+     "url": "https://www.youtube.com/watch?v=5WoItGTWV54"
+    }
+   ],
+   "readOrDo": [
+    "Stanford CS231n lecture on generative models"
+   ],
+   "project": "Train an autoencoder on MNIST and view the rebuilt digits."
+  },
+  {
+   "id": "gan",
+   "name": "GANs",
+   "tier": 4,
+   "group": "gen",
+   "hours": 10,
+   "pre": [
+    "vae"
+   ],
+   "what": "Two networks compete: one makes fakes, one spots them. Mostly replaced by diffusion, still useful to know.",
+   "ideas": [
+    "Generator and discriminator",
+    "Mode collapse",
+    "Why training is unstable"
+   ],
+   "fromList": [
+    {
+     "title": "MIT 6.S191: Deep Generative Modeling",
+     "url": "https://www.youtube.com/playlist?list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI"
+    },
+    {
+     "title": "CS231N 2025, Lectures 13 to 14: generative models 1 and 2",
+     "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16"
+    }
+   ],
+   "watch": [
+    {
+     "title": "CS231n 2017, Lecture 13: Generative Models",
+     "url": "https://www.youtube.com/watch?v=5WoItGTWV54"
+    }
+   ],
+   "readOrDo": [
+    "PyTorch DCGAN tutorial"
+   ],
+   "project": "Run the PyTorch DCGAN tutorial from start to finish."
+  },
+  {
+   "id": "diff",
+   "name": "Diffusion models",
+   "tier": 4,
+   "group": "gen",
+   "hours": 20,
+   "pre": [
+    "vae",
+    "tf"
+   ],
+   "what": "Learn to remove noise step by step. This is how Stable Diffusion and most image generators work.",
+   "ideas": [
+    "Adding noise, then denoising",
+    "U-Net or transformer denoiser",
+    "Latent diffusion",
+    "Text conditioning"
+   ],
+   "fromList": [
+    {
+     "title": "CS231N 2025, Lectures 13 to 14: generative models 1 and 2",
+     "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16"
+    },
+    {
+     "title": "MIT 6.S087: Image generation",
+     "url": "https://www.youtube.com/playlist?list=PLXV9Vh2jYcjbnv67sXNDJiO8MWLA3ZJKR"
+    },
+    {
+     "title": "MIT 6.S191 (2023): Text-to-Image Generation",
+     "url": "https://www.youtube.com/playlist?list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI"
+    },
+    {
+     "title": "CS229 Spring 2026, Lecture 11: Diffusion Models",
+     "url": "https://www.youtube.com/watch?v=dqUMCzWjZSI"
+    }
+   ],
+   "watch": [
+    {
+     "title": "How AI Image Generators Work (Stable Diffusion / Dall-E) - Computerphile",
+     "url": "https://www.youtube.com/watch?v=1CIpzeNxIhU"
+    },
+    {
+     "title": "Diffusion Models, paper explanation (Outlier)",
+     "url": "https://www.youtube.com/watch?v=HoKDTa5jHvg"
+    },
+    {
+     "title": "Stanford CME296: Diffusion & Large Vision Models, Spring 2026 (playlist, 8 lectures)",
+     "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rNdy8rt2rZ4T2xM0OjADnfu"
+    }
+   ],
+   "readOrDo": [
+    "Hugging Face Diffusion Models Course",
+    "The diffusers library docs"
+   ],
+   "project": "Generate images with the diffusers library, then train a tiny diffusion model on MNIST."
+  },
+  {
+   "id": "mdp",
+   "name": "RL basics",
+   "tier": 4,
+   "group": "rl",
+   "hours": 20,
+   "pre": [
+    "prob",
+    "data"
+   ],
+   "what": "An agent learns by trial and reward instead of labeled examples.",
+   "ideas": [
+    "States, actions, rewards",
+    "Markov decision processes",
+    "Q-learning",
+    "Exploration vs exploitation"
+   ],
+   "fromList": [
+    {
+     "title": "CS229 2018, Lectures 17 to 19: MDPs, value and policy iteration, continuous-state MDPs",
+     "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU"
+    },
+    {
+     "title": "MIT 6.S191: Reinforcement Learning",
+     "url": "https://www.youtube.com/playlist?list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI"
+    },
+    {
+     "title": "CS229 Spring 2026, Lecture 16: Basic Concept in RL, Policy Gradient",
+     "url": "https://www.youtube.com/watch?v=hHC-SF3utxg"
+    },
+    {
+     "title": "CMU AI Agents 2026: 9. Reinforcement Learning Basics",
+     "url": "https://www.youtube.com/watch?v=paAcPaaYZGM"
+    }
+   ],
+   "watch": [
+    {
+     "title": "RL Course by David Silver - Lecture 2: Markov Decision Process",
+     "url": "https://www.youtube.com/watch?v=lfHX2hHRMVQ"
+    },
+    {
+     "title": "RL Course by David Silver (playlist)",
+     "url": "https://www.youtube.com/playlist?list=PLqYmG7hTraZDM-OYHWgPebj2MfCFzFObQ"
+    }
+   ],
+   "readOrDo": [
+    "Sutton and Barto: Reinforcement Learning: An Introduction"
+   ],
+   "project": "Solve FrozenLake with tabular Q-learning in Gymnasium."
+  },
+  {
+   "id": "drl",
+   "name": "Deep RL",
+   "tier": 4,
+   "group": "rl",
+   "hours": 30,
+   "pre": [
+    "mdp",
+    "torch"
+   ],
+   "what": "Use a neural network as the agent's brain.",
+   "ideas": [
+    "DQN",
+    "Policy gradients",
+    "PPO",
+    "Simulated environments"
+   ],
+   "fromList": [
+    {
+     "title": "MIT 6.S191: Reinforcement Learning",
+     "url": "https://www.youtube.com/playlist?list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI"
+    },
+    {
+     "title": "CMU AI Agents 2026, Lectures 11 to 12: Advanced RL Algorithms, RL Systems",
+     "url": "https://www.youtube.com/playlist?list=PLSN0qpDfUvTM"
+    }
+   ],
+   "watch": [
+    {
+     "title": "Policy Gradient methods and PPO: diving into Deep RL (Arxiv Insights)",
+     "url": "https://www.youtube.com/watch?v=5P7I-xPq8u8"
+    },
+    {
+     "title": "CS 185/285: Deep Reinforcement Learning (Spring 2026) (Berkeley, Sergey Levine, playlist)",
+     "url": "https://www.youtube.com/playlist?list=PLKq1TCpsv3Y4"
+    }
+   ],
+   "readOrDo": [
+    "OpenAI Spinning Up",
+    "Hugging Face Deep RL Course"
+   ],
+   "project": "Train PPO on CartPole, then on LunarLander."
+  },
+  {
+   "id": "track",
+   "name": "Experiments and data",
+   "tier": 4,
+   "group": "ship",
+   "hours": 10,
+   "pre": [
+    "torch",
+    "eval"
+   ],
+   "what": "Keep track of what you trained, on which data, with which result.",
+   "ideas": [
+    "Versioning data",
+    "Experiment tracking",
+    "Reproducible runs",
+    "Label quality"
+   ],
+   "fromList": [
+    {
+     "title": "CS231N 2025, Lecture 11: large scale distributed training",
+     "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16"
+    },
+    {
+     "title": "MIT 6.S191: Secrets of Massively Parallel Training",
+     "url": "https://www.youtube.com/playlist?list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI"
+    },
+    {
+     "title": "CME295 Autumn 2026, Lecture 5 - LLM Systems (distributed training, from 50:48)",
+     "url": "https://www.youtube.com/watch?v=25KIyaeI_Fg"
+    }
+   ],
+   "watch": [
+    {
+     "title": "MLOps Zoomcamp (DataTalksClub playlist)",
+     "url": "https://www.youtube.com/playlist?list=PL3MmuxUbc_hIUISrluw_A7wDSmfOhErJK"
+    }
+   ],
+   "readOrDo": [
+    "Weights and Biases quickstart",
+    "MLflow docs"
+   ],
+   "project": "Log 5 training runs and compare them in a dashboard."
+  },
+  {
+   "id": "deploy",
+   "name": "Serving a model",
+   "tier": 4,
+   "group": "ship",
+   "hours": 15,
+   "pre": [
+    "track"
+   ],
+   "what": "Put a trained model behind an API so other software can use it.",
+   "ideas": [
+    "Export and inference mode",
+    "FastAPI",
+    "Docker",
+    "Batch vs real time"
+   ],
+   "fromList": [],
+   "watch": [
+    {
+     "title": "Deploy ML models with FastAPI, Docker, and Heroku",
+     "url": "https://www.youtube.com/watch?v=h5wLuVDr0oc"
+    }
+   ],
+   "readOrDo": [
+    "FastAPI docs",
+    "Made With ML"
+   ],
+   "project": "Wrap your classifier in a FastAPI endpoint."
+  },
+  {
+   "id": "edge",
+   "name": "Edge devices and speed",
+   "tier": 4,
+   "group": "ship",
+   "hours": 15,
+   "pre": [
+    "deploy"
+   ],
+   "what": "Make models small and fast enough to run on phones, cameras, and robots.",
+   "ideas": [
+    "Quantization",
+    "Pruning and distillation",
+    "ONNX and TensorRT",
+    "Devices such as NVIDIA Jetson"
+   ],
+   "fromList": [
+    {
+     "title": "MIT 6.7960, Lec 24: inference methods for deep learning",
+     "url": "https://www.youtube.com/playlist?list=PLUl4u3cNGP63URZnh5iqBzDTDYPUTQT-8"
+    },
+    {
+     "title": "CME295 Autumn 2026, Lecture 5 - LLM Systems (inference optimizations, from 1:09:52)",
+     "url": "https://www.youtube.com/watch?v=25KIyaeI_Fg"
+    }
+   ],
+   "watch": [
+    {
+     "title": "Jetson AI Fundamentals - S1E1 - First Time Setup (NVIDIA)",
+     "url": "https://www.youtube.com/watch?v=uvU8AXY1170"
+    },
+    {
+     "title": "Jetson AI Fundamentals - S3E3 - Training Image Classification Models (NVIDIA)",
+     "url": "https://www.youtube.com/watch?v=sN6aT9TpltU"
+    }
+   ],
+   "readOrDo": [
+    "ONNX Runtime docs",
+    "PyTorch quantization tutorials"
+   ],
+   "project": "Export your model to ONNX and measure the speedup.",
+   "note": "Not edge detection. Edge here means running the model on a small device instead of a server. Edge detection is in Image basics."
+  },
+  {
+   "id": "mm",
+   "name": "Multimodal models",
+   "tier": 5,
+   "group": "meet",
+   "hours": 15,
+   "pre": [
+    "vit",
+    "lm"
+   ],
+   "what": "Models that handle images and text together. The vision and language branches meet here, and the transformer is the shared part.",
+   "ideas": [
+    "CLIP (2021)",
+    "Contrastive learning",
+    "Vision-language models",
+    "Zero-shot classification"
+   ],
+   "fromList": [
+    {
+     "title": "CS231N 2025, Lecture 16: vision and language",
+     "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16"
+    }
+   ],
+   "watch": [
+    {
+     "title": "OpenAI CLIP: Connecting Text and Images, paper explained (Yannic Kilcher)",
+     "url": "https://www.youtube.com/watch?v=T9XSU0pKX2E"
+    },
+    {
+     "title": "How AI 'Understands' Images (CLIP) - Computerphile",
+     "url": "https://www.youtube.com/watch?v=KcSXcpluDe4"
+    },
+    {
+     "title": "Introduction to Vision Language Models (VLM) (Vizuara)",
+     "url": "https://www.youtube.com/watch?v=2JairFgKPb4"
+    }
+   ],
+   "readOrDo": [
+    "OpenAI's CLIP paper and repo",
+    "Hugging Face Transformers docs for CLIP"
+   ],
+   "project": "Use CLIP to classify images with text labels and no training."
+  },
+  {
+   "id": "fewshot",
+   "name": "Few-shot and zero-shot learning",
+   "tier": 5,
+   "group": "meet",
+   "hours": 10,
+   "pre": [
+    "cls",
+    "lm"
+   ],
+   "what": "Get a model to do a new task from a handful of examples, or none. It is a technique, not a field, and both vision and NLP use it.",
+   "ideas": [
+    "Zero-shot vs few-shot",
+    "In NLP: examples inside the prompt, no training",
+    "In vision: compare embeddings from a pretrained model, as in prototypical networks",
+    "Why it works: the pretrained model already knows a lot"
+   ],
+   "fromList": [],
+   "watch": [
+    {
+     "title": "Few-Shot Learning (1/3): Basic Concepts (Shusen Wang)",
+     "url": "https://www.youtube.com/watch?v=hE7eGew4eeg"
+    },
+    {
+     "title": "Few-Shot Learning (3/3): Pretraining + Fine-tuning (Shusen Wang)",
+     "url": "https://www.youtube.com/watch?v=U6uFOIURcD0"
+    }
+   ],
+   "readOrDo": [
+    "The Prototypical Networks paper (2017)",
+    "Hugging Face SetFit, for few-shot text classification"
+   ],
+   "project": "Classify text with 5 examples in a prompt. Then classify images with 5 examples per class using a pretrained model's embeddings.",
+   "note": "Used in both branches. In NLP it is mostly few-shot prompting. In vision it is few-shot classification and zero-shot models such as CLIP."
+  },
+  {
+   "id": "robot",
+   "name": "Robotics",
+   "tier": 5,
+   "group": "meet",
+   "hours": 40,
+   "pre": [
+    "det",
+    "drl",
+    "edge"
+   ],
+   "what": "Machines that sense, decide, and move. Robotics is an application field that combines three branches: vision to see, reinforcement learning and control to act, and edge deployment to run on the machine.",
+   "ideas": [
+    "Perception: detection, depth, mapping",
+    "Planning and control",
+    "Simulation and the gap between sim and real",
+    "ROS 2, the standard robotics software stack"
+   ],
+   "fromList": [
+    {
+     "title": "CS231N 2025, Lecture 17: robot learning",
+     "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16"
+    },
+    {
+     "title": "MIT 6.S191 (2023): The Future of Robot Learning; (2020): Generalizable Autonomy for Robot Manipulation",
+     "url": "https://www.youtube.com/playlist?list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI"
+    }
+   ],
+   "watch": [
+    {
+     "title": "Simulating Robots with Gazebo and ROS (Articulated Robotics)",
+     "url": "https://www.youtube.com/watch?v=laWn7_cj434"
+    },
+    {
+     "title": "Articulated Robotics playlists (ROS 2 mobile robot build)",
+     "url": "https://www.youtube.com/@ArticulatedRobotics/playlists"
+    },
+    {
+     "title": "Main Lectures - ETHZ Robot Learning Course 2026 (Oier Mees, playlist, 11 lectures)",
+     "url": "https://www.youtube.com/playlist?list=PLPU18BnWYUZJx3_d901-GD6BGpeWwE2vx"
+    }
+   ],
+   "readOrDo": [
+    "ROS 2 official tutorials",
+    "Modern Robotics by Lynch and Park"
+   ],
+   "project": "Run a simulated robot in ROS 2 and make it follow an object using your detector.",
+   "note": "Robotics also needs things this map does not cover: mechanics, sensors, and classical control theory."
+  },
+  {
+   "id": "twin",
+   "name": "Digital twins",
+   "tier": 5,
+   "group": "meet",
+   "hours": 30,
+   "pre": [
+    "v3d",
+    "deploy"
+   ],
+   "what": "A virtual copy of a real thing, such as a machine, a building, or a field, that is kept in sync with live data from the real one. You use it to monitor, test changes, and predict problems.",
+   "ideas": [
+    "A 3D model of the real thing",
+    "Live sensor data flowing into it",
+    "Simulation: ask what happens if",
+    "Predictions from machine learning models"
+   ],
+   "fromList": [],
+   "watch": [
+    {
+     "title": "What is a Digital Twin?",
+     "url": "https://www.youtube.com/watch?v=2hnoGo27uf8"
+    }
+   ],
+   "readOrDo": [
+    "NVIDIA Omniverse learning resources",
+    "Azure Digital Twins docs"
+   ],
+   "project": "Scan a room into a Gaussian splat, then show one live sensor reading inside it.",
+   "note": "A digital twin is a system you build, not an AI technique. AI supplies two parts: 3D vision to build the model and machine learning to predict. The rest is sensors, data pipelines, and simulation, which this map does not cover. Robots are often trained inside one."
+  }
+ ],
+ "paths": {
+  "all": {
+   "name": "All skills",
+   "steps": null,
+   "blurb": ""
+  },
+  "cv": {
+   "name": "Computer vision",
+   "steps": [
+    "py",
+    "la",
+    "calc",
+    "prob",
+    "data",
+    "sup",
+    "eval",
+    "nn",
+    "torch",
+    "cnn",
+    "img",
+    "cls",
+    "det",
+    "segm",
+    "seq",
+    "attn",
+    "tf",
+    "vit"
+   ],
+   "blurb": "You can train useful vision models right after convolutional networks (step 10). Transformers come at the end, for vision transformers."
+  },
+  "nlp": {
+   "name": "NLP and LLMs",
+   "steps": [
+    "py",
+    "la",
+    "calc",
+    "prob",
+    "data",
+    "sup",
+    "eval",
+    "nn",
+    "torch",
+    "seq",
+    "attn",
+    "tf",
+    "tok",
+    "lm",
+    "ft",
+    "llm",
+    "rag",
+    "agent"
+   ],
+   "blurb": "Every step builds toward the transformer. Language models sit on top of it."
+  },
+  "apps": {
+   "name": "LLM apps shortcut",
+   "steps": [
+    "py",
+    "llm",
+    "rag",
+    "agent",
+    "tok",
+    "lm"
+   ],
+   "blurb": "Build first, theory after. This skips the math and the trunk, so you will use models without knowing how they work inside."
+  },
+  "gen": {
+   "name": "Image generation",
+   "steps": [
+    "py",
+    "la",
+    "calc",
+    "prob",
+    "data",
+    "sup",
+    "eval",
+    "nn",
+    "torch",
+    "cnn",
+    "vae",
+    "gan",
+    "seq",
+    "attn",
+    "tf",
+    "diff"
+   ],
+   "blurb": "Image generation needs both convolutional networks and the transformer."
+  }
+ },
+ "resources": [
+  {
+   "name": "CMU AI Agents 2026: 1. What are Agents and How Do They Work?",
+   "url": "https://www.youtube.com/watch?v=UwfjzyLnvMg&t=5s",
+   "what": "Single lecture, 1h08. First lecture of a CMU course on AI agents.",
+   "where": "NLP branch: Agents.",
+   "ids": [
+    "agent"
+   ]
+  },
+  {
+   "name": "MIT 6.S191: Introduction to Deep Learning",
+   "url": "https://www.youtube.com/playlist?list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI",
+   "what": "Playlist, 90 videos, by Alexander Amini. The same 6 core lectures each year from 2019 to 2026 (intro, RNNs and transformers, CNNs, generative modeling, reinforcement learning, language models and new frontiers) plus guest talks. Watch the newest year only.",
+   "where": "Tier 3 (neural networks, CNNs, sequence models), VAEs and GANs, RL, language models, 3D vision, robotics, experiments.",
+   "ids": [
+    "nn",
+    "cnn",
+    "seq",
+    "vae",
+    "gan",
+    "mdp",
+    "drl",
+    "lm",
+    "v3d",
+    "robot",
+    "track",
+    "cls",
+    "diff"
+   ]
+  },
+  {
+   "name": "MIT 6.7960 Deep Learning, Fall 2024",
+   "url": "https://www.youtube.com/playlist?list=PLUl4u3cNGP63URZnh5iqBzDTDYPUTQT-8",
+   "what": "Playlist, 24 videos, MIT OpenCourseWare. Instructors Phillip Isola, Sara Beery, Jeremy Bernstein. Lectures 01 to 24 plus a PyTorch tutorial. No Lec 22 in the playlist. Lectures 03, 05, 06, 07, 13, 17 and 23 are theory with no matching skill on the tree.",
+   "where": "Tier 3, transformer, unsupervised learning, generative models, transfer learning, language models, edge inference, PyTorch.",
+   "ids": [
+    "nn",
+    "torch",
+    "cnn",
+    "seq",
+    "tf",
+    "unsup",
+    "vae",
+    "cls",
+    "lm",
+    "edge"
+   ]
+  },
+  {
+   "name": "MIT Introduction to Deep Learning | 6.S191",
+   "url": "https://www.youtube.com/watch?v=II4giR4vOOo",
+   "what": "Single lecture. The first lecture of the 6.S191 course above.",
+   "where": "Tier 3: Neural networks and backprop.",
+   "ids": [
+    "nn"
+   ]
+  },
+  {
+   "name": "MIT 6.S087: Foundation Models & Generative AI (2024)",
+   "url": "https://www.youtube.com/playlist?list=PLXV9Vh2jYcjbnv67sXNDJiO8MWLA3ZJKR",
+   "what": "Playlist, 9 videos, by Rickard Brüel Gabrielsson. Introduction, how it works, ChatGPT and LLMs, image generation, ecosystem, biology, autonomy, ethics, panel. Concept level.",
+   "where": "Transformer, language models, diffusion models. Ecosystem, biology, autonomy, ethics and panel have no matching skill.",
+   "ids": [
+    "tf",
+    "lm",
+    "diff"
+   ]
+  },
+  {
+   "name": "Metacognition 1: understanding and controlling your mind",
+   "url": "https://www.youtube.com/watch?v=JTB1R_rjTR0&t=517s",
+   "what": "Single video. Not about AI.",
+   "where": "Not on the tree.",
+   "ids": []
+  },
+  {
+   "name": "Stanford CS231N Deep Learning for Computer Vision, Spring 2025",
+   "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16",
+   "what": "Playlist, 18 lectures, Stanford Online. Linear classifiers, optimization, neural networks, CNNs, RNNs, attention and transformers, detection and segmentation, video, distributed training, self-supervised learning, generative models, 3D vision, vision and language, robot learning, human-centered AI.",
+   "where": "Tier 2 and 3, attention, the whole computer vision column, generative models, multimodal, robotics. Lectures 10 (video) and 18 (human-centered AI) have no matching skill.",
+   "ids": [
+    "sup",
+    "nn",
+    "cnn",
+    "seq",
+    "attn",
+    "det",
+    "segm",
+    "v3d",
+    "unsup",
+    "vae",
+    "gan",
+    "diff",
+    "mm",
+    "robot",
+    "track"
+   ]
+  },
+  {
+   "name": "Stanford CME295: Transformers and Large Language Models, Autumn 2025",
+   "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rOCXd21gf0CF4xr35yINeOy",
+   "what": "Playlist, 9 lectures, Stanford Online. Transformer, transformer-based models and tricks, transformers and LLMs, LLM training, LLM tuning, LLM reasoning, agentic LLMs, LLM evaluation, recap and current trends.",
+   "where": "Attention, transformer, language models, fine-tuning, prompting, agents, post-training.",
+   "ids": [
+    "attn",
+    "tf",
+    "lm",
+    "ft",
+    "llm",
+    "agent",
+    "post"
+   ]
+  },
+  {
+   "name": "Stanford CS229: Machine Learning, Andrew Ng, Autumn 2018",
+   "url": "https://www.youtube.com/watch?v=jGwO_UgTS7I&list=PLoROMvodv4rMiGQp3WXShtMGgzqpfVfbU",
+   "what": "Playlist, 20 lectures plus a discussion section, Stanford Online. Regression, logistic regression, GLMs, naive Bayes, SVMs, kernels, data splits and cross-validation, decision trees, neural networks and backprop, debugging ML, EM, PCA and ICA, MDPs and reinforcement learning.",
+   "where": "Supervised learning, model evaluation, unsupervised learning, neural networks, RL basics.",
+   "ids": [
+    "sup",
+    "eval",
+    "unsup",
+    "nn",
+    "mdp"
+   ]
+  },
+  {
+   "name": "Stanford CS229 Machine Learning, Spring 2026, Lecture 1: Introduction",
+   "url": "https://www.youtube.com/watch?v=DATnpGoGhM8&list=PLaqpC4kq8Gpw",
+   "what": "Single lecture. The first lecture of the Spring 2026 playlist, which is also listed as its own resource. Checked 2026-11-12: the link opens the full playlist.",
+   "where": "Supervised learning.",
+   "ids": [
+    "sup"
+   ]
+  },
+  {
+   "name": "CS231n 2017, Lecture 1: Introduction to Convolutional Neural Networks for Visual Recognition",
+   "url": "https://www.youtube.com/watch?v=vT1JzLTH4G4&t=1s",
+   "what": "Single lecture. The 2017 version of the CS231N course above. The tree also links the 2017 lectures 5, 11 and 13 under Watch.",
+   "where": "Tier 3: Convolutional networks.",
+   "ids": [
+    "cnn"
+   ]
+  },
+  {
+   "name": "MIT 14.12 Economic Applications of Game Theory, Fall 2025",
+   "url": "https://www.youtube.com/playlist?list=PLUl4u3cNGP63quuKvMHCt3cmTmt0O2qpv",
+   "what": "Playlist, MIT OpenCourseWare. Game theory for economics. Not about AI.",
+   "where": "Not on the tree.",
+   "ids": []
+  },
+  {
+   "name": "MIT 6.801 Machine Vision, Fall 2020",
+   "url": "https://www.youtube.com/playlist?list=PLUl4u3cNGP63pfpS1gV5P9tDxxL_e4W8O",
+   "what": "Playlist, 23 lectures, MIT OpenCourseWare, Berthold Horn. Classical machine vision with no deep learning: image formation, optical flow, shape from shading, edge detection, blob analysis, object detection and pose, Hough transform, fast convolution, photogrammetry, rotations, stereo, bundle adjustment. Math heavy.",
+   "where": "Image basics and classical CV, object detection, 3D vision.",
+   "ids": [
+    "img",
+    "det",
+    "v3d"
+   ]
+  },
+  {
+   "name": "Stanford CS229 Machine Learning, Spring 2026",
+   "url": "https://www.youtube.com/playlist?list=PLaqpC4kq8Gpw",
+   "what": "Playlist, 17 lectures, Stanford Online. Introduction, supervised learning setup, weighted least squares, GLMs, Gaussian discriminant analysis, dataset split and ML advice, neural networks and backprop, k-means and GMM, EM and PCA, diffusion models, representation learning, LLMs, transformers and in-context learning, RL and policy gradient. Lectures 15, 17 and 19 are not public. Lectures 18 and 20 are titled 'GMM (EM), PCA' on YouTube. Newer than the 2018 run, with LLM and diffusion lectures the 2018 run does not have.",
+   "where": "Supervised learning, model evaluation, neural networks, unsupervised learning, diffusion models, language models, transformer, RL basics.",
+   "ids": [
+    "sup",
+    "eval",
+    "nn",
+    "unsup",
+    "diff",
+    "lm",
+    "tf",
+    "mdp"
+   ]
+  },
+  {
+   "name": "Stanford CME295: Transformers and Large Language Models, Autumn 2026",
+   "url": "https://www.youtube.com/playlist?list=PLakGfbKCei80",
+   "what": "Playlist, 5 lectures so far, Stanford Online, Afshine and Shervine Amidi. Transformers, large language models, LLM training, reinforcement learning with LLMs, LLM systems (flash attention, distributed training, KV cache, speculative decoding). The course was still running on 2026-11-12, so more lectures may appear.",
+   "where": "Attention, transformer, language models, fine-tuning, experiments, edge, post-training.",
+   "ids": [
+    "attn",
+    "tf",
+    "lm",
+    "ft",
+    "track",
+    "edge",
+    "post"
+   ]
+  },
+  {
+   "name": "CMU 11-768, AI Agents: Fall 2026",
+   "url": "https://www.youtube.com/playlist?list=PLSN0qpDfUvTM",
+   "what": "Playlist, 14 lectures so far, Graham Neubig's channel. What agents are, tool use, long context, memory and skills, planning and multi-agent coordination, coding agents, computer use agents, supervised fine-tuning, RL basics, deep research, advanced RL algorithms, RL systems, agentic safety, lessons from building OpenHands. The full playlist for the single lecture listed above. The course was still running on 2026-11-12.",
+   "where": "Agents, fine-tuning, RL basics, deep RL, post-training.",
+   "ids": [
+    "agent",
+    "ft",
+    "mdp",
+    "drl",
+    "post"
+   ]
+  },
+  {
+   "name": "Fall 2026 AI course (your class, Tue/Thu Aug 25 to Dec 3)",
+   "url": "course.html",
+   "what": "Your course schedule. 26 classes: Intro (optimization, classification, regression), NLP (4 classes), computer vision (3), reinforcement learning (3), AI and Society (3), guest lectures, final presentations. Four unit reports.",
+   "where": "Supervised learning, model evaluation, the NLP column, the computer vision column, RL. AI and Society is not on the tree. Not covered: deep learning core, generative models, shipping models. Full breakdown on the Course page.",
+   "ids": [
+    "calc",
+    "sup",
+    "eval",
+    "tok",
+    "lm",
+    "attn",
+    "tf",
+    "ft",
+    "llm",
+    "rag",
+    "agent",
+    "img",
+    "cnn",
+    "cls",
+    "det",
+    "segm",
+    "vit",
+    "mdp",
+    "drl"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Skill Tree</title>
+<link rel="stylesheet" href="site.css">
+<script src="theme.js"></script>
+<style>
+.wrap{max-width:1200px}
+h2,h3{margin:0}
+
+.tabs{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;margin:0 0 14px}
+.sep{color:var(--muted)}
+.tab:focus-visible,.node:focus-visible,.pill:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+
+.picker{display:flex;flex-direction:column;gap:6px;margin-bottom:6px}
+.chips{display:flex;flex-direction:column;gap:4px}
+.chip-row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+.chip-k{color:var(--muted);min-width:5.5em}
+.chips label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.summary{margin:0}
+.hpw{font:inherit;width:3.5em;padding:1px 4px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+.blurb{margin:0;color:var(--muted)}
+.legend{margin:0;color:var(--muted);font-size:15px}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-top:18px}
+@media (min-width:980px){.layout{grid-template-columns:minmax(0,1fr) 320px;align-items:start}}
+
+.tree{position:relative;display:flex;flex-direction:column;gap:30px;padding-inline:8px;min-width:0}
+.edges{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible}
+.edge{fill:none;stroke:var(--faint);stroke-width:1}
+.edge--chain{stroke:var(--fg);stroke-width:1;opacity:.6}
+.edge--pre{stroke:var(--fg);stroke-width:2}
+.edge--next{stroke:var(--fg);stroke-width:1.5;stroke-dasharray:4 3}
+.tier-head{display:flex;align-items:baseline;gap:8px;margin-bottom:16px}
+.tier-head > *{position:relative;z-index:2;background:var(--bg);margin:0}
+.tier-k{color:var(--muted);font-size:15px}
+.tier-k::after{content:"."}
+.tier-name{font-size:1.1rem;font-weight:bold}
+.row{display:flex;flex-wrap:wrap;gap:20px 22px}
+.row .node{flex:1 1 150px;max-width:220px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:26px 18px;align-items:start}
+.col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.col-head{position:relative;z-index:2;align-self:flex-start;background:var(--bg);font-size:1rem;font-weight:bold;font-style:italic;margin:0}
+.dot{display:none}
+
+.node{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:0;text-align:left;font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);padding:6px 9px 5px;cursor:pointer}
+.node-top{display:flex;align-items:baseline;gap:5px;min-width:0}
+.node-name{font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.node-h{font-size:13px;color:var(--muted)}
+.node:hover .node-name{text-decoration:underline}
+.node.is-dim{color:var(--muted);border-color:var(--faint)}
+.node.is-dim .node-h{color:var(--faint)}
+.node.is-pre{border-width:3px;padding:4px 7px 3px}
+.node.is-next{border-style:dashed}
+.node.is-selected{background:var(--fg);border-color:var(--fg);border-style:solid;color:var(--bg)}
+.node.is-selected .node-h,.node.is-selected .step{color:var(--bg)}
+.node.is-done .node-h::after{content:" \00B7 known"}
+.node--hub .node-name{font-weight:bold;font-size:16px}
+.step{font-weight:bold;font-size:15px;flex:none}
+
+.panel{background:var(--bg);border:1px solid var(--line);padding:14px 16px;min-width:0}
+.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.panel-group{font-size:14px;color:var(--muted);margin:0}
+.panel h2{font-size:1.25rem;font-weight:bold;margin:2px 0 0}
+.panel-meta{font-size:14px;color:var(--muted);margin:0}
+.panel-toggle{font:inherit;color:var(--link);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;flex:none}
+.panel-body{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.panel-body p{margin:0}
+.panel-body h3{font-size:15px;font-weight:bold;margin:0 0 2px}
+.panel-body ul{margin:0;padding-left:1.2em}
+.panel-body li{margin:1px 0}
+.note{background:var(--box);border-radius:6px;padding:8px 10px;font-size:15px}
+.pills{display:flex;flex-wrap:wrap;gap:2px 10px}
+.pill{font:inherit;font-size:15px;color:var(--link);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.none{color:var(--muted);font-size:15px}
+.known{display:flex;align-items:center;gap:8px;padding-top:10px;border-top:1px solid var(--faint);font-size:15px;cursor:pointer}
+.known input{flex:none}
+
+.bar{margin:0 0 12px;color:var(--muted);font-size:15px}
+.bar .tab{font-size:15px}
+.bar .tab:disabled{color:var(--muted);text-decoration:none;cursor:default}
+.r-ok{color:var(--fg)}
+.rlog{margin:-6px 0 12px;font-size:14px;color:var(--muted)}
+.rlog ol{margin:4px 0 0;padding-left:1.4em;max-height:220px;overflow:auto}
+.rlog li{overflow-wrap:anywhere}
+.res{display:flex;flex-direction:column;max-width:860px}
+.res-item{display:flex;flex-direction:column;gap:3px;padding:12px 0;border-bottom:1px solid var(--faint);min-width:0}
+.res-item:first-child{padding-top:2px}
+.res-name{font-weight:bold;margin:0}
+.res-url{font-size:14px;overflow-wrap:anywhere;margin:0}
+.res-what{margin:0;font-size:15px}
+.res-where{margin:0;font-size:15px;color:var(--muted)}
+.res-where b{color:var(--fg)}
+.res-head{display:flex;gap:12px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;margin:0 0 6px;font-size:15px;color:var(--muted)}
+
+@media (min-width:980px){
+  .panel{position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);max-height:calc(100vh - 20px);overflow:auto}
+  .panel-toggle{display:none}
+}
+@media (max-width:979px){
+  .wrap{padding-bottom:120px}
+  .panel{position:fixed;left:0;right:0;bottom:0;z-index:20;border-width:1px 0 0;max-height:66vh;overflow:auto;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+  .panel:not(.open) .panel-body{display:none}
+  .panel h2{font-size:1.1rem}
+}
+</style>
+
+</head>
+<body style="margin:0">
+<div class="wrap">
+  <header class="top">
+    <button type="button" class="theme" data-theme-toggle>Dark mode</button>
+  </header>
+  <h1>Skill Tree</h1>
+  <p class="bar"><span id="updated"></span></p>
+  <div class="tabs" role="tablist">
+    <button class="tab" id="tab-tree" type="button" role="tab" aria-selected="true" aria-controls="view-tree">Tree</button>
+    <span class="sep">|</span>
+    <button class="tab" id="tab-resources" type="button" role="tab" aria-selected="false" aria-controls="view-resources">Resources</button>
+  </div>
+
+  <div id="view-tree" role="tabpanel">
+  <section class="picker" aria-label="Learning paths">
+    <div class="chips" id="chips"></div>
+    <p class="summary"><span id="sum-a"></span> <label for="hpw">At <input class="hpw" id="hpw" type="number" min="1" max="60" step="1" value="8" inputmode="numeric"> hours a week</label> <span id="sum-b"></span></p>
+    <p class="blurb" id="blurb"></p>
+    <p class="legend" id="legend">Black box: selected. Thick border: needed first. Dashed border: unlocks next. Grey: not related.</p>
+  </section>
+
+  <div class="layout">
+    <div class="tree" id="tree">
+      <svg class="edges" id="edges" aria-hidden="true"></svg>
+    </div>
+    <aside class="panel" id="panel" aria-live="polite">
+      <div class="panel-head">
+        <div>
+          <p class="panel-group" id="p-group"></p>
+          <h2 id="p-name"></h2>
+          <p class="panel-meta" id="p-meta"></p>
+        </div>
+        <button class="panel-toggle" id="p-toggle" type="button" aria-expanded="false">Details</button>
+      </div>
+      <div class="panel-body" id="p-body"></div>
+    </aside>
+  </div>
+  </div>
+
+  <div id="view-resources" role="tabpanel" hidden>
+    <p class="res-head"><span id="res-note">The links you sent, and background on the FDE role, with what each is and where it sits on the tree.</span><span id="res-count"></span></p>
+    <div class="res" id="res"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+// One tree from two files: skills.json (AI) and fde.json (Forward Deployed Engineer).
+var FDE=new URLSearchParams(location.search).get('t')==='fde';
+function get(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(u+': HTTP '+r.status);return r.json();});}
+Promise.all([get('skills.json'),get('fde.json')]).then(function(d){start(merge(d[0],d[1]));}).catch(function(e){
+  document.getElementById('tree').textContent='Could not load the skill trees ('+e.message+').';
+});
+
+// FDE skills that are the same skill as one on the AI tree become one node.
+// keepPre: the shared node keeps only the AI tree's "needs first", so AI learners
+// are not told that prompting needs "Deploy at a customer".
+var SAME={py:{id:'py'}, dataw:{id:'data'}, llm:{id:'llm',keepPre:true,name:true}, rag:{id:'rag',name:true}, agent:{id:'agent',name:true}};
+// FDE ids that clash with a different AI skill get a new id here only. fde.json keeps its ids.
+var RENAME={deploy:'fdeploy'};
+var FDE_TIER=[0,1,3,4,5];
+function fid(id){return SAME[id]?SAME[id].id:(RENAME[id]||id);}
+function uniq(a,key){var seen={};return a.filter(function(x){var k=key?key(x):x; if(seen[k])return false; seen[k]=true; return true;});}
+
+function merge(A,F){
+  var nodes=A.nodes.map(function(n){return Object.assign({},n,{src:'ai'});}), byId={};
+  nodes.forEach(function(n){byId[n.id]=n;});
+  F.nodes.forEach(function(f){
+    var pre=(f.pre||[]).map(fid), same=SAME[f.id];
+    if(same&&byId[same.id]){
+      var a=byId[same.id], url=function(x){return x.url;};
+      if(same.name) a.name=f.name;
+      a.hours=Math.max(a.hours,f.hours);
+      a.ideas=uniq((a.ideas||[]).concat(f.ideas||[]));
+      a.read=uniq(f.fromList||[],url).filter(function(x){return !(a.fromList||[]).some(function(y){return y.url===x.url;});});
+      a.watch=uniq((a.watch||[]).concat(f.watch||[]),url);
+      a.readOrDo=uniq((a.readOrDo||[]).concat(f.readOrDo||[]));
+      if(!same.keepPre) a.pre=uniq((a.pre||[]).concat(pre));
+      if(!a.note&&f.note) a.note=f.note;
+      a.both=true;
+      return;
+    }
+    var n=Object.assign({},f,{id:fid(f.id),tier:FDE_TIER[f.tier],pre:pre,src:'fde'});
+    nodes.push(n); byId[n.id]=n;
+  });
+  var groups=Object.assign({},F.groups,A.groups);
+  var tiers=[
+    {name:'Foundations'},
+    {name:'Classical machine learning and core engineering'},
+    {name:'Deep learning'},
+    {name:'Trunks: the transformer, and deploying at a customer',hub:true},
+    {name:'Branches',branches:A.tiers[4].branches.concat(F.tiers[3].branches)},
+    {name:'Where branches meet'}
+  ];
+  var paths={all:{name:'All skills',steps:null,blurb:'',set:''}};
+  Object.keys(A.paths).forEach(function(k){if(k!=='all') paths[k]=Object.assign({},A.paths[k],{set:'ai'});});
+  Object.keys(F.paths).forEach(function(k){if(k!=='all') paths['fde_'+k]=Object.assign({},F.paths[k],{set:'fde',steps:uniq((F.paths[k].steps||[]).map(fid))});});
+  var res=uniq(A.resources.concat(F.resources.map(function(r){return Object.assign({},r,{ids:(r.ids||[]).map(fid)});})),function(r){return r.url;});
+  return {groups:groups,tiers:tiers,nodes:nodes,paths:paths,resources:res,listLabel:A.listLabel,fdeLabel:F.listLabel||'Read',
+    updated:'AI skills '+A.updated+', FDE skills '+F.updated};
+}
+
+function start(DATA){
+var GROUPS={}; Object.keys(DATA.groups).forEach(function(k){GROUPS[k]=[DATA.groups[k],'var(--muted)'];});
+var TIERS=DATA.tiers;
+function links(a){return (a||[]).map(function(x){return {t:x.title,u:x.url};});}
+var NODES=DATA.nodes.map(function(n){return {id:n.id,name:n.name,tier:n.tier,g:n.group,h:n.hours,pre:n.pre||[],hub:!!n.hub,
+  what:n.what,ideas:n.ideas||[],mine:links(n.fromList),read:links(n.read),yt:links(n.watch),how:n.readOrDo||[],tryit:n.project,note:n.note,src:n.src,both:!!n.both};});
+var PATHS=DATA.paths;
+document.getElementById('updated').textContent='Updated: '+DATA.updated;
+
+var byId={}, kids={}, colOf={}, colIdx={}, colList={};
+NODES.forEach(function(n){byId[n.id]=n; kids[n.id]=[];});
+NODES.forEach(function(n){n.pre=n.pre.filter(function(p){return byId[p];}); n.pre.forEach(function(p){kids[p].push(n.id);});});
+
+function ancestors(id){var out={};(function walk(x){byId[x].pre.forEach(function(p){if(!out[p]){out[p]=true;walk(p);}});})(id);return out;}
+
+var STORE='skill-tree-known';
+var known={};
+try{
+  var raw=localStorage.getItem(STORE);
+  if(raw){JSON.parse(raw).forEach(function(k){if(byId[k])known[k]=true;});}
+  else{ // first visit since the merge: bring over ticks from the old AI and FDE trees
+    JSON.parse(localStorage.getItem('ai-skill-tree-known')||'[]').forEach(function(k){if(byId[k])known[k]=true;});
+    JSON.parse(localStorage.getItem('fde-skill-tree-known')||'[]').forEach(function(k){k=fid(k); if(byId[k])known[k]=true;});
+    localStorage.setItem(STORE,JSON.stringify(Object.keys(known)));
+  }
+}catch(e){}
+function saveKnown(){try{localStorage.setItem(STORE,JSON.stringify(Object.keys(known)));}catch(e){}}
+
+var hub=NODES.filter(function(n){return n.hub;})[0];
+var PATH_KEY='skill-tree-path', savedPath=null;
+try{savedPath=localStorage.getItem(PATH_KEY);}catch(e){}
+var startPath=FDE?'fde_aife':(savedPath&&PATHS[savedPath]?savedPath:'all');
+if(!PATHS[startPath]) startPath='all';
+var state={sel:hub?hub.id:NODES[0].id, path:startPath};
+if(PATHS[startPath].steps) state.sel=PATHS[startPath].steps.filter(function(s){return !known[s];})[0]||PATHS[startPath].steps[0];
+var tree=document.getElementById('tree'), svg=document.getElementById('edges'), btn={};
+var NS='http://www.w3.org/2000/svg';
+
+function el(tag,cls,text){var e=document.createElement(tag); if(cls)e.className=cls; if(text!=null)e.textContent=text; return e;}
+
+function makeNode(n){
+  var b=el('button','node'+(n.hub?' node--hub':''));
+  b.type='button'; b.id='node-'+n.id; b.style.setProperty('--g',GROUPS[n.g][1]);
+  var top=el('span','node-top'); top.appendChild(el('span','dot'));
+  var s=el('span','step'); s.hidden=true; top.appendChild(s);
+  top.appendChild(el('span','node-name',n.name));
+  b.appendChild(top); b.appendChild(el('span','node-h','~'+n.h+' h'));
+  b.addEventListener('click',function(){select(n.id,true);});
+  btn[n.id]=b; return b;
+}
+
+TIERS.forEach(function(t,i){
+  var sec=el('section','tier');
+  var head=el('div','tier-head');
+  head.appendChild(el('p','tier-k','Tier '+(i+1)));
+  head.appendChild(el('h2','tier-name',t.name));
+  sec.appendChild(head);
+  if(t.branches){
+    var cols=el('div','cols');
+    t.branches.forEach(function(g){
+      var col=el('div','col'); col.style.setProperty('--g',GROUPS[g][1]);
+      var h=el('h3','col-head'); h.appendChild(el('span','dot')); h.appendChild(document.createTextNode(GROUPS[g][0]));
+      col.appendChild(h); colList[g]=[];
+      NODES.filter(function(n){return n.g===g&&n.tier===i;}).forEach(function(n){colOf[n.id]=g; colIdx[n.id]=colList[g].length; colList[g].push(n.id); col.appendChild(makeNode(n));});
+      cols.appendChild(col);
+    });
+    sec.appendChild(cols);
+  }else{
+    var row=el('div','row');
+    NODES.filter(function(n){return n.tier===i;}).forEach(function(n){row.appendChild(makeNode(n));});
+    sec.appendChild(row);
+  }
+  tree.appendChild(sec);
+});
+
+/* path chips */
+var chips=document.getElementById('chips'), rows={};
+[['','Show'],['ai','AI paths'],['fde','FDE paths']].forEach(function(r){
+  var row=el('div','chip-row'); row.appendChild(el('span','chip-k',r[1]+':')); chips.appendChild(row); rows[r[0]]=row;
+});
+Object.keys(PATHS).forEach(function(k){
+  var lab=el('label'); var c=el('input'); c.type='radio'; c.name='path'; c.id='chip-'+k; c.className='chip';
+  c.addEventListener('change',function(){state.path=k; try{localStorage.setItem(PATH_KEY,k);}catch(e){}
+    if(PATHS[k].steps){var first=PATHS[k].steps.filter(function(s){return !known[s];})[0]||PATHS[k].steps[0]; state.sel=first;} render();});
+  lab.appendChild(c); lab.appendChild(document.createTextNode(PATHS[k].name));
+  rows[PATHS[k].set||''].appendChild(lab);
+});
+
+/* edges */
+function rect(id){var t=tree.getBoundingClientRect(), r=btn[id].getBoundingClientRect();
+  return {l:r.left-t.left, r:r.right-t.left, t:r.top-t.top, b:r.bottom-t.top, cx:(r.left+r.right)/2-t.left, cy:(r.top+r.bottom)/2-t.top};}
+function f(n){return Math.round(n*10)/10;}
+function vert(x1,y1,x2,y2){var d=Math.max(14,(y2-y1)*0.45);return 'M'+f(x1)+','+f(y1)+' C'+f(x1)+','+f(y1+d)+' '+f(x2)+','+f(y2-d)+' '+f(x2)+','+f(y2);}
+function route(a,b){
+  var A=rect(a),B=rect(b),ca=colOf[a],cb=colOf[b];
+  if(ca&&ca===cb){
+    if(colIdx[b]===colIdx[a]+1) return vert(A.cx,A.b,B.cx,B.t);
+    return 'M'+f(A.r)+','+f(A.cy)+' C'+f(A.r+14)+','+f(A.cy)+' '+f(B.r+14)+','+f(B.cy)+' '+f(B.r)+','+f(B.cy);
+  }
+  if(cb&&colIdx[b]>0&&B.t>A.b){
+    var top=rect(colList[cb][0]).t-10, gx=B.l-9, d=Math.max(14,(top-A.b)*0.45);
+    return 'M'+f(A.cx)+','+f(A.b)+' C'+f(A.cx)+','+f(A.b+d)+' '+f(gx)+','+f(top-d)+' '+f(gx)+','+f(top)+' L'+f(gx)+','+f(B.cy-8)+' Q'+f(gx)+','+f(B.cy)+' '+f(B.l)+','+f(B.cy);
+  }
+  if(ca&&colIdx[a]<colList[ca].length-1&&B.t>A.b){
+    var bot=rect(colList[ca][colList[ca].length-1]).b+10, gx2=A.l-9, d2=Math.max(14,(B.t-bot)*0.45);
+    return 'M'+f(A.l)+','+f(A.cy)+' Q'+f(gx2)+','+f(A.cy)+' '+f(gx2)+','+f(A.cy+8)+' L'+f(gx2)+','+f(bot)+' C'+f(gx2)+','+f(bot+d2)+' '+f(B.cx)+','+f(B.t-d2)+' '+f(B.cx)+','+f(B.t);
+  }
+  if(B.t>=A.b+4) return vert(A.cx,A.b,B.cx,B.t);
+  if(B.l>=A.r){
+    if(B.l-A.r<48) return 'M'+f(A.r)+','+f(A.cy)+' L'+f(B.l)+','+f(B.cy);
+    return 'M'+f(A.cx)+','+f(A.t)+' C'+f(A.cx)+','+f(A.t-24)+' '+f(B.cx)+','+f(B.t-24)+' '+f(B.cx)+','+f(B.t);
+  }
+  return 'M'+f(A.cx)+','+f(A.cy)+' L'+f(B.cx)+','+f(B.cy);
+}
+function drawEdges(){
+  while(svg.firstChild) svg.removeChild(svg.firstChild);
+  var anc=ancestors(state.sel), steps=PATHS[state.path].steps, onPath={};
+  if(steps) steps.forEach(function(s){onPath[s]=true;});
+  var layers={base:[],chain:[],pre:[],next:[]};
+  NODES.forEach(function(n){n.pre.forEach(function(p){
+    var kind='base';
+    if(n.id===state.sel) kind='pre';
+    else if(p===state.sel) kind='next';
+    else if(steps ? (onPath[p]&&onPath[n.id]) : (anc[n.id]&&anc[p])) kind='chain';
+    if(kind==='base'&&!(colOf[p]&&colOf[p]===colOf[n.id])&&n.tier-byId[p].tier>1) return;
+    layers[kind].push([p,n.id]);
+  });});
+  ['base','chain','next','pre'].forEach(function(kind){layers[kind].forEach(function(e){
+    var path=document.createElementNS(NS,'path'); path.setAttribute('d',route(e[0],e[1]));
+    path.setAttribute('class','edge'+(kind==='base'?'':' edge--'+kind)); svg.appendChild(path);
+  });});
+}
+
+/* panel */
+var panel=document.getElementById('panel'), pToggle=document.getElementById('p-toggle'), pBody=document.getElementById('p-body');
+function setOpen(open){panel.classList.toggle('open',open); pToggle.setAttribute('aria-expanded',open?'true':'false'); pToggle.textContent=open?'Close':'Details';}
+pToggle.addEventListener('click',function(){setOpen(!panel.classList.contains('open'));});
+
+function pillList(ids,empty){
+  if(!ids.length) return el('p','none',empty);
+  var wrap=el('div','pills');
+  ids.forEach(function(id){var p=el('button','pill',byId[id].name+(known[id]?' ✓':'')); p.type='button'; p.addEventListener('click',function(){select(id,true);}); wrap.appendChild(p);});
+  return wrap;
+}
+function block(title,child){var d=el('div'); d.appendChild(el('h3',null,title)); d.appendChild(child); return d;}
+function linkList(items){var u=el('ul'); items.forEach(function(v){var li=el('li'); var a=el('a',null,v.t); a.href=v.u; a.target='_blank'; a.rel='noopener'; li.appendChild(a); u.appendChild(li);}); return u;}
+function ulist(items){var u=el('ul'); items.forEach(function(t){u.appendChild(el('li',null,t));}); return u;}
+
+function renderPanel(){
+  var n=byId[state.sel], steps=PATHS[state.path].steps;
+  var g=document.getElementById('p-group'); g.textContent=''; g.style.setProperty('--g',GROUPS[n.g][1]);
+  g.appendChild(document.createTextNode('Tier '+(n.tier+1)+' · '+GROUPS[n.g][0]+' · '+(n.both?'AI and FDE':n.src==='fde'?'FDE':'AI')));
+  document.getElementById('p-name').textContent=n.name;
+  var meta='About '+n.h+' hours';
+  if(steps){var i=steps.indexOf(n.id); meta+= i>=0 ? ' · step '+(i+1)+' of '+steps.length : ' · not on this path';}
+  document.getElementById('p-meta').textContent=meta;
+  pBody.textContent='';
+  pBody.appendChild(el('p',null,n.what));
+  if(n.note) pBody.appendChild(el('p','note',n.note));
+  pBody.appendChild(block('Core ideas',ulist(n.ideas)));
+  if(n.mine&&n.mine.length) pBody.appendChild(block(n.src==='fde'?DATA.fdeLabel:(DATA.listLabel||'From your list'),linkList(n.mine)));
+  if(n.read&&n.read.length) pBody.appendChild(block(DATA.fdeLabel,linkList(n.read)));
+  if(n.yt&&n.yt.length) pBody.appendChild(block('Watch',linkList(n.yt)));
+  if(n.how.length) pBody.appendChild(block('Read or do',ulist(n.how)));
+  pBody.appendChild(block('First project',el('p',null,n.tryit)));
+  pBody.appendChild(block('Needs first',pillList(n.pre,'Nothing. You can start here.')));
+  pBody.appendChild(block('Unlocks next',pillList(kids[n.id],'Nothing further on this map.')));
+  var lab=el('label','known'); var cb=el('input'); cb.type='checkbox'; cb.id='known-toggle'; cb.checked=!!known[n.id];
+  cb.addEventListener('change',function(){if(cb.checked)known[n.id]=true; else delete known[n.id]; saveKnown(); render();});
+  lab.appendChild(cb); lab.appendChild(document.createTextNode('I already know this. Take it out of my time estimate.'));
+  pBody.appendChild(lab);
+}
+
+/* summary */
+var hpw=document.getElementById('hpw');
+function renderSummary(){
+  var p=PATHS[state.path], ids=p.steps||NODES.map(function(n){return n.id;});
+  var total=0,left=0,knownCount=0;
+  ids.forEach(function(id){total+=byId[id].h; if(known[id])knownCount++; else left+=byId[id].h;});
+  var per=Math.min(60,Math.max(1,parseInt(hpw.value,10)||8));
+  var weeks=Math.ceil(left/per);
+  var a=document.getElementById('sum-a'); a.textContent='';
+  a.appendChild(el('strong',null,p.name+':'));
+  a.appendChild(document.createTextNode(' '+ids.length+(p.steps?' steps':' skills')+', about '+left+' hours'+(knownCount?' left ('+knownCount+' marked as known).':'.')));
+  document.getElementById('sum-b').textContent= left===0 ? 'there is nothing left to do here.' : 'that is about '+weeks+(weeks===1?' week.':' weeks.');
+  var bl=document.getElementById('blurb'); bl.textContent=p.blurb; bl.hidden=!p.blurb;
+  document.getElementById('legend').hidden=!!p.steps;
+  // The home page shows this line without loading the whole tree.
+  var nextId=ids.filter(function(id){return !known[id];})[0];
+  try{localStorage.setItem('skill-tree-summary',JSON.stringify({path:p.name,isPath:!!p.steps,total:ids.length,known:knownCount,left:left,
+    next:nextId?{name:byId[nextId].name,h:byId[nextId].h}:null}));}catch(e){}
+}
+hpw.addEventListener('input',renderSummary);
+
+function render(){
+  var anc=ancestors(state.sel), next={}, steps=PATHS[state.path].steps;
+  kids[state.sel].forEach(function(k){next[k]=true;});
+  NODES.forEach(function(n){
+    var b=btn[n.id], sel=n.id===state.sel, i=steps?steps.indexOf(n.id):-1, s=b.querySelector('.step');
+    b.classList.toggle('is-selected',sel);
+    b.classList.toggle('is-done',!!known[n.id]);
+    b.classList.toggle('is-pre',!steps&&!sel&&!!anc[n.id]);
+    b.classList.toggle('is-next',!steps&&!sel&&!!next[n.id]);
+    b.classList.toggle('is-dim',!sel&&(steps ? i<0 : (!anc[n.id]&&!next[n.id])));
+    b.setAttribute('aria-pressed',sel?'true':'false');
+    s.hidden=i<0; s.textContent=i<0?'':String(i+1)+'.';
+  });
+  Object.keys(PATHS).forEach(function(k){document.getElementById('chip-'+k).checked=(k===state.path);});
+  renderPanel(); renderSummary(); drawEdges();
+}
+function select(id,open){state.sel=id; render(); if(open) setOpen(true);}
+
+var RES=DATA.resources;
+(function(){
+  var box=document.getElementById('res');
+  RES.forEach(function(r){
+    var it=el('div','res-item');
+    it.appendChild(el('p','res-name',r.name));
+    var u=el('p','res-url'); var a=el('a',null,r.url); a.href=r.url; a.target='_blank'; a.rel='noopener'; u.appendChild(a); it.appendChild(u);
+    it.appendChild(el('p','res-what',r.what));
+    var w=el('p','res-where'); w.appendChild(el('b',null,'On the tree: ')); w.appendChild(document.createTextNode(r.where));
+    it.appendChild(w);
+    if((r.ids||[]).length){ var pl=el('div','pills'); r.ids.forEach(function(id){ if(!byId[id]) return; var b=el('button','pill',byId[id].name); b.type='button'; b.addEventListener('click',function(){ showTab('tree'); select(id,true); btn[id].scrollIntoView({block:'center'}); }); pl.appendChild(b); }); it.appendChild(pl); }
+    box.appendChild(it);
+  });
+  document.getElementById('res-count').textContent=RES.length+' links';
+})();
+function showTab(which){
+  var tree=which==='tree';
+  document.getElementById('view-tree').hidden=!tree;
+  document.getElementById('view-resources').hidden=tree;
+  document.getElementById('tab-tree').setAttribute('aria-selected',tree?'true':'false');
+  document.getElementById('tab-resources').setAttribute('aria-selected',tree?'false':'true');
+  if(tree) drawEdges();
+}
+document.getElementById('tab-tree').addEventListener('click',function(){showTab('tree');});
+document.getElementById('tab-resources').addEventListener('click',function(){showTab('resources');});
+if(location.hash==='#resources') showTab('resources');
+
+render();
+// Links like /#skill=cnn (from the Course page) open that skill.
+var linked=/^#skill=(\w+)$/.exec(location.hash);
+if(linked&&byId[linked[1]]){ select(linked[1],true); requestAnimationFrame(function(){btn[linked[1]].scrollIntoView({block:'center'});}); }
+if(window.ResizeObserver){new ResizeObserver(function(){drawEdges();}).observe(tree);}
+window.addEventListener('resize',drawEdges);
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(drawEdges);}
+}
+})();
+</script>
+</body>
+</html>

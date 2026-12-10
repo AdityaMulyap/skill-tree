@@ -1,0 +1,82 @@
+/* Shared look for every page.
+   Black on white, one typeface, and one highlighter color.
+   The highlighter means two things only: "you are here" (the menu) and "this is next" (on a page). */
+:root{
+  --bg:#FFFFFF; --fg:#000000; --muted:#5C5C5C; --line:#000000; --faint:#D9D9D9; --edge:#8A8A8A;
+  --link:#0B3FCF; --box:#F3F3F3; --mark:#FFE14A; --mark-from:56%;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#17181C; --fg:#F3F3F3; --muted:#A9A9AF; --line:#F3F3F3; --faint:#3B3C43; --edge:#77787F;
+  --link:#A3BCFF; --box:#25262C; --mark-from:88%;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#17181C; --fg:#F3F3F3; --muted:#A9A9AF; --line:#F3F3F3; --faint:#3B3C43; --edge:#77787F;
+    --link:#A3BCFF; --box:#25262C; --mark-from:88%;
+    color-scheme:dark;
+  }
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:"Avenir Next","Avenir","Segoe UI",system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+.wrap{max-width:860px;margin-inline:auto;padding:12px clamp(16px,3vw,32px) 72px}
+a{color:var(--link);text-underline-offset:2px}
+h1{font-size:1.9rem;line-height:1.15;font-weight:700;letter-spacing:-.015em;margin:22px 0 6px}
+h2{font-size:1.2rem;line-height:1.25;font-weight:700;margin:32px 0 8px}
+p{margin:0 0 8px}
+.muted{color:var(--muted)}
+#status{min-height:1.5em}
+:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+
+/* The menu, the same on every page. */
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px 16px;padding-bottom:10px;border-bottom:1px solid var(--fg)}
+.nav{display:flex;flex-wrap:wrap;gap:2px;margin:0 0 0 -9px;padding:0}
+.nav a{padding:5px 9px;border-radius:6px;font-size:15px;color:var(--fg);text-decoration:none;font-weight:500;white-space:nowrap}
+.nav a:hover{background:var(--box)}
+.nav a[aria-current="page"]{background:var(--mark);color:#000;font-weight:700}
+.nav .gap{width:10px;flex:none}
+.theme{flex:none;font:inherit;font-size:13px;color:var(--muted);background:none;border:1px solid var(--faint);border-radius:6px;padding:5px 9px;cursor:pointer;white-space:nowrap}
+.theme:hover{color:var(--fg);border-color:var(--fg)}
+
+/* The highlighter. */
+mark{color:inherit;font-weight:600;background:linear-gradient(transparent var(--mark-from),var(--mark) var(--mark-from));padding:0 2px;margin:0 -2px}
+
+/* Forms */
+input[type=text],input[type=url],input[type=search],input[type=date],textarea,select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--edge);border-radius:6px;padding:8px 10px}
+input[type=text],input[type=url],input[type=search],input[type=date],textarea{width:100%}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
+input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--fg);outline-offset:1px;border-color:var(--fg)}
+input[type=checkbox],input[type=radio]{width:18px;height:18px;accent-color:var(--fg);flex:none}
+label{cursor:pointer}
+button[type=submit]{font:inherit;font-weight:600;color:var(--bg);background:var(--fg);border:1px solid var(--fg);border-radius:6px;padding:8px 16px;cursor:pointer}
+button[type=submit]:hover{opacity:.82}
+.link,.tab{font:inherit;color:var(--link);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+/* The chosen filter or tab gets the highlighter. */
+.link[aria-pressed="true"],.tab[aria-selected="true"]{color:var(--fg);text-decoration:none;font-weight:700;cursor:default;background:linear-gradient(transparent var(--mark-from),var(--mark) var(--mark-from))}
+
+/* A form that stays closed until you need it. */
+details.add{margin:14px 0 6px}
+details.add > summary{display:inline-block;list-style:none;font-weight:600;border:1px solid var(--fg);border-radius:6px;padding:7px 14px;cursor:pointer}
+details.add > summary::-webkit-details-marker{display:none}
+details.add > summary::before{content:"+ "}
+details.add[open] > summary::before{content:"\2212  "}
+details.add > summary:hover{background:var(--box)}
+details.add form{margin-top:12px;padding:14px 14px 6px;background:var(--box);border-radius:8px}
+
+/* Tables and boxes */
+td select{font-size:14px;padding:4px 6px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--faint);vertical-align:top}
+th{border-bottom:1px solid var(--fg);font-weight:700}
+.scroll{overflow-x:auto}
+.box{background:var(--box);border-radius:8px;padding:12px 14px;margin:0 0 12px}
+.box p:last-child{margin:0}
+
+@media (max-width:560px){
+  h1{font-size:1.6rem}
+  .nav a{padding:5px 8px}
+  .nav{margin-left:-8px}
+  .nav .gap{display:none}
+}

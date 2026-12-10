@@ -1,0 +1,1295 @@
+{
+ "title": "Forward Deployed Engineer Skill Tree",
+ "listLabel": "Read",
+ "resourcesNote": "Background on the role and the best single sources, with where each sits on the tree.",
+ "updated": "2026-12-01",
+ "groups": {
+  "found": "Foundations",
+  "eng": "Core engineering",
+  "field": "Customer work",
+  "trunk": "The trunk",
+  "data": "Data integration",
+  "plat": "Production and security",
+  "ai": "Applied AI",
+  "meet": "Where branches meet"
+ },
+ "tiers": [
+  {
+   "name": "Foundations"
+  },
+  {
+   "name": "Core engineering and discovery"
+  },
+  {
+   "name": "Trunk: deploy at a customer",
+   "hub": true
+  },
+  {
+   "name": "Branches",
+   "branches": [
+    "data",
+    "plat",
+    "ai",
+    "field"
+   ]
+  },
+  {
+   "name": "Where branches meet"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "py",
+   "name": "Python",
+   "tier": 0,
+   "group": "found",
+   "hours": 40,
+   "pre": [],
+   "what": "The main language for scripts, data work and AI apps at a customer.",
+   "ideas": [
+    "Functions, classes and modules",
+    "Lists, dicts and comprehensions",
+    "Virtual environments and packages",
+    "Reading and writing files, JSON and CSV"
+   ],
+   "fromList": [
+    {
+     "title": "The Python Tutorial (python.org)",
+     "url": "https://docs.python.org/3/tutorial/"
+    }
+   ],
+   "watch": [],
+   "readOrDo": [
+    "Write a small script every day for two weeks"
+   ],
+   "project": "Write a script that cleans a messy CSV export and saves a tidy version."
+  },
+  {
+   "id": "sql",
+   "name": "SQL",
+   "tier": 0,
+   "group": "found",
+   "hours": 25,
+   "pre": [],
+   "what": "Almost every customer's data lives in a database. You query it on day one.",
+   "ideas": [
+    "SELECT, WHERE, GROUP BY",
+    "Joins",
+    "Window functions",
+    "Indexes and why queries are slow"
+   ],
+   "fromList": [
+    {
+     "title": "SQLBolt: interactive SQL lessons",
+     "url": "https://sqlbolt.com/"
+    },
+    {
+     "title": "CS50's Introduction to Databases with SQL",
+     "url": "https://cs50.harvard.edu/sql/"
+    }
+   ],
+   "watch": [],
+   "readOrDo": [
+    "Answer 20 real questions on a public dataset"
+   ],
+   "project": "Load a public dataset into Postgres and write 10 report queries."
+  },
+  {
+   "id": "cli",
+   "name": "Git and the command line",
+   "tier": 0,
+   "group": "found",
+   "hours": 15,
+   "pre": [],
+   "what": "You work on customer servers and laptops you don't control. The shell and Git get you through it.",
+   "ideas": [
+    "Shell navigation, pipes and grep",
+    "SSH into a remote machine",
+    "Git branches, merges and pull requests",
+    "Environment variables and secrets"
+   ],
+   "fromList": [
+    {
+     "title": "The Missing Semester of Your CS Education (MIT)",
+     "url": "https://missing.csail.mit.edu/"
+    },
+    {
+     "title": "Pro Git book",
+     "url": "https://git-scm.com/book/en/v2"
+    }
+   ],
+   "watch": [],
+   "readOrDo": [
+    "Do every Missing Semester exercise"
+   ],
+   "project": "Put one of your scripts on GitHub with a README and a branch-based change."
+  },
+  {
+   "id": "web",
+   "name": "HTTP and APIs",
+   "tier": 0,
+   "group": "found",
+   "hours": 15,
+   "pre": [],
+   "what": "Most integration work is calling someone else's API or exposing your own.",
+   "ideas": [
+    "Requests, responses and status codes",
+    "REST and JSON",
+    "Auth headers and API keys",
+    "Rate limits and retries"
+   ],
+   "fromList": [
+    {
+     "title": "An overview of HTTP (MDN)",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview"
+    }
+   ],
+   "watch": [],
+   "readOrDo": [
+    "Call three public APIs from Python"
+   ],
+   "project": "Pull data from a public API every hour and store it in a table."
+  },
+  {
+   "id": "comm",
+   "name": "Clear technical writing",
+   "tier": 0,
+   "group": "field",
+   "hours": 10,
+   "pre": [],
+   "what": "Customers judge you by your emails, specs and status notes as much as your code.",
+   "ideas": [
+    "Short sentences, one idea each",
+    "Write for the reader's decision",
+    "Design docs and status updates",
+    "Explain trade-offs to non-engineers"
+   ],
+   "fromList": [
+    {
+     "title": "Technical Writing courses (Google)",
+     "url": "https://developers.google.com/tech-writing"
+    }
+   ],
+   "watch": [],
+   "readOrDo": [
+    "Write a one-page spec before each project below"
+   ],
+   "project": "Write a one-page design doc for a tool you want to build."
+  },
+  {
+   "id": "dataw",
+   "name": "Data wrangling",
+   "tier": 1,
+   "group": "eng",
+   "hours": 25,
+   "pre": [
+    "py",
+    "sql"
+   ],
+   "what": "Turn a customer's messy exports into clean tables you can trust.",
+   "ideas": [
+    "pandas DataFrames",
+    "Joins across sources that don't match",
+    "Dates, time zones and duplicates",
+    "Checking data quality"
+   ],
+   "fromList": [
+    {
+     "title": "pandas getting started tutorials",
+     "url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html"
+    }
+   ],
+   "watch": [],
+   "readOrDo": [
+    "Clean three messy public datasets"
+   ],
+   "project": "Merge two spreadsheets with different IDs and report what didn't match."
+  },
+  {
+   "id": "backend",
+   "name": "Backend services",
+   "tier": 1,
+   "group": "eng",
+   "hours": 35,
+   "pre": [
+    "py",
+    "web",
+    "sql"
+   ],
+   "what": "Build the small service that sits between the customer's systems and your product.",
+   "ideas": [
+    "Routes and request validation",
+    "Talking to a database",
+    "Background jobs",
+    "Tests for the parts that break"
+   ],
+   "fromList": [
+    {
+     "title": "FastAPI tutorial",
+     "url": "https://fastapi.tiangolo.com/tutorial/"
+    },
+    {
+     "title": "The Twelve-Factor App",
+     "url": "https://12factor.net/"
+    }
+   ],
+   "watch": [],
+   "readOrDo": [
+    "Build a REST API with three endpoints and tests"
+   ],
+   "project": "Build an API that serves the cleaned data from your wrangling project."
+  },
+  {
+   "id": "front",
+   "name": "Internal tools and front ends",
+   "tier": 1,
+   "group": "eng",
+   "hours": 25,
+   "pre": [
+    "py",
+    "web"
+   ],
+   "what": "Users need a screen to see and act on the data. A plain internal tool is often enough.",
+   "ideas": [
+    "Streamlit for quick data apps",
+    "React basics for real apps",
+    "Forms, tables and filters",
+    "Show errors users can act on"
+   ],
+   "fromList": [
+    {
+     "title": "Streamlit get started",
+     "url": "https://docs.streamlit.io/get-started"
+    },
+    {
+     "title": "React: Quick Start",
+     "url": "https://react.dev/learn"
+    }
+   ],
+   "watch": [
+    {
+     "title": "React for the Haters in 100 Seconds",
+     "url": "https://www.youtube.com/watch?v=HyWYpM_S-2c"
+    }
+   ],
+   "readOrDo": [
+    "Build one Streamlit app and one small React page"
+   ],
+   "project": "Build a dashboard on top of your API that a manager could use."
+  },
+  {
+   "id": "cloud",
+   "name": "Docker and cloud deploys",
+   "tier": 1,
+   "group": "eng",
+   "hours": 25,
+   "pre": [
+    "cli",
+    "backend"
+   ],
+   "what": "Package your work so it runs the same on your laptop, the cloud, or the customer's servers.",
+   "ideas": [
+    "Dockerfiles and images",
+    "Environment config",
+    "Deploying to a cloud service",
+    "Logs and restarts"
+   ],
+   "fromList": [
+    {
+     "title": "Docker: Get started",
+     "url": "https://docs.docker.com/get-started/"
+    }
+   ],
+   "watch": [
+    {
+     "title": "Docker in 100 Seconds",
+     "url": "https://www.youtube.com/watch?v=Gjnup-PuquQ"
+    }
+   ],
+   "readOrDo": [
+    "Deploy one app to a free cloud tier"
+   ],
+   "project": "Put your API in Docker and deploy it with a public URL."
+  },
+  {
+   "id": "spec",
+   "name": "Spec-driven development",
+   "tier": 1,
+   "group": "eng",
+   "hours": 8,
+   "pre": [
+    "comm",
+    "cli"
+   ],
+   "what": "Write down what to build before you or a coding agent writes the code.",
+   "ideas": [
+    "Specs with clear acceptance criteria",
+    "Turning a spec into a plan and a task list",
+    "Handing tasks to a coding agent",
+    "Keeping the spec and the code in step"
+   ],
+   "fromList": [
+    {
+     "title": "Spec Kit (GitHub)",
+     "url": "https://github.com/github/spec-kit"
+    }
+   ],
+   "watch": [],
+   "readOrDo": [
+    "Write a one-page spec for a small tool, then build it from the task list"
+   ],
+   "project": "Write a spec for an internal tool, have a coding agent build it task by task, and check each task against the spec."
+  },
+  {
+   "id": "disc",
+   "name": "Customer discovery",
+   "tier": 1,
+   "group": "field",
+   "hours": 15,
+   "pre": [
+    "comm"
+   ],
+   "what": "Find the real problem behind what the customer asks for.",
+   "ideas": [
+    "Ask about past behavior, not opinions",
+    "Map the current workflow",
+    "Find who decides and who uses",
+    "Write down the success metric"
+   ],
+   "fromList": [
+    {
+     "title": "The Mom Test (book site)",
+     "url": "http://momtestbook.com/"
+    }
+   ],
+   "watch": [],
+   "readOrDo": [
+    "Interview three people about how they do one task at work"
+   ],
+   "project": "Interview someone about a painful process and write a one-page problem statement."
+  },
+  {
+   "id": "deploy",
+   "name": "Deploy at a customer",
+   "tier": 2,
+   "group": "trunk",
+   "hours": 40,
+   "pre": [
+    "backend",
+    "dataw",
+    "cloud",
+    "disc"
+   ],
+   "what": "The core of the job: take your product into one customer's world and make it work there, end to end.",
+   "ideas": [
+    "Get access to their data and systems",
+    "Adapt the product to their workflow",
+    "Ship small and often",
+    "Own the outcome, not the ticket"
+   ],
+   "fromList": [
+    {
+     "title": "What are Forward Deployed Engineers, and why are they so in demand? (The Pragmatic Engineer)",
+     "url": "https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers"
+    }
+   ],
+   "watch": [],
+   "readOrDo": [
+    "Read how FDE teams at Palantir, OpenAI and Anthropic describe the role"
+   ],
+   "project": "Pick a real organization you know. Build and deploy a tool that solves one of its problems, and get one person to use it weekly.",
+   "hub": true
+  },
+  {
+   "id": "pipe",
+   "name": "Data pipelines",
+   "tier": 3,
+   "group": "data",
+   "hours": 30,
+   "pre": [
+    "deploy"
+   ],
+   "what": "Move customer data on a schedule, reliably, and know when it breaks.",
+   "ideas": [
+    "Extract, transform, load",
+    "Scheduling and retries",
+    "Incremental loads",
+    "Data tests"
+   ],
+   "fromList": [
+    {
+     "title": "What is ETL? (AWS)",
+     "url": "https://aws.amazon.com/what-is/etl/"
+    },
+    {
+     "title": "Airflow tutorial",
+     "url": "https://airflow.apache.org/docs/apache-airflow/stable/tutorial/index.html"
+    },
+    {
+     "title": "What is dbt?",
+     "url": "https://docs.getdbt.com/docs/introduction"
+    }
+   ],
+   "watch": [],
+   "readOrDo": [
+    "Rebuild your API project's data load as a scheduled pipeline"
+   ],
+   "project": "Build a daily pipeline from a public API into Postgres, with a check that alerts on bad data."
+  },
+  {
+   "id": "model",
+   "name": "Data modeling",
+   "tier": 3,
+   "group": "data",
+   "hours": 20,
+   "pre": [
+    "deploy"
+   ],
+   "what": "Shape customer data into objects and links people understand, like orders, sites and assets.",
+   "ideas": [
+    "Entities and relationships",
+    "Normalized vs wide tables",
+    "Slowly changing data",
+    "One model the whole customer shares"
+   ],
+   "fromList": [
+    {
+     "title": "Designing Data-Intensive Applications (book site)",
+     "url": "https://dataintensive.net/"
+    },
+    {
+     "title": "PostgreSQL tutorial",
+     "url": "https://www.postgresql.org/docs/current/tutorial.html"
+    }
+   ],
+   "watch": [],
+   "readOrDo": [
+    "Draw the data model for a business you know"
+   ],
+   "project": "Model a small company's operations (sites, staff, inventory) and load sample data into it."
+  },
+  {
+   "id": "integ",
+   "name": "Enterprise system integration",
+   "tier": 3,
+   "group": "data",
+   "hours": 25,
+   "pre": [
+    "deploy"
+   ],
+   "what": "Connect to ERPs, CRMs and old internal systems that were never built to talk to you.",
+   "ideas": [
+    "ERP and CRM data exports and APIs",
+    "Matching records across systems",
+    "Change data capture",
+    "Working inside the customer's IT rules"
+   ],
+   "fromList": [],
+   "watch": [],
+   "readOrDo": [
+    "Read the API docs of one ERP or CRM and pull sample data"
+   ],
+   "project": "Sync records between two systems (for example a CRM and a spreadsheet) and handle conflicts.",
+   "note": "Your Odoo ERP rollout across 170 sites is this kind of work, from the business side."
+  },
+  {
+   "id": "auth",
+   "name": "Security and access",
+   "tier": 3,
+   "group": "plat",
+   "hours": 20,
+   "pre": [
+    "deploy"
+   ],
+   "what": "Customers will not let you in until you pass their security review.",
+   "ideas": [
+    "OAuth and single sign-on",
+    "Roles and permissions",
+    "Secrets management",
+    "Answering a security questionnaire"
+   ],
+   "fromList": [
+    {
+     "title": "OAuth 2.0 Simplified",
+     "url": "https://www.oauth.com/"
+    }
+   ],
+   "watch": [],
+   "readOrDo": [
+    "Add login and roles to your API"
+   ],
+   "project": "Add sign-in and two user roles to your deployed app."
+  },
+  {
+   "id": "obs",
+   "name": "Monitoring and support",
+   "tier": 3,
+   "group": "plat",
+   "hours": 15,
+   "pre": [
+    "deploy"
+   ],
+   "what": "Once it is live, you are the first person they call when it breaks.",
+   "ideas": [
+    "Logs, metrics and alerts",
+    "Health checks",
+    "Writing a postmortem",
+    "Runbooks"
+   ],
+   "fromList": [
+    {
+     "title": "Site Reliability Engineering book (Google)",
+     "url": "https://sre.google/sre-book/table-of-contents/"
+    }
+   ],
+   "watch": [],
+   "readOrDo": [
+    "Read the SRE book chapters on monitoring and postmortems"
+   ],
+   "project": "Add alerts to your deployed app and write a runbook for its top three failures."
+  },
+  {
+   "id": "iac",
+   "name": "Infrastructure as code",
+   "tier": 3,
+   "group": "plat",
+   "hours": 20,
+   "pre": [
+    "deploy"
+   ],
+   "what": "Set up the same environment again at the next customer in minutes, not weeks.",
+   "ideas": [
+    "Terraform basics",
+    "Networks and permissions in the cloud",
+    "Repeatable environments",
+    "Deploying into a customer's cloud"
+   ],
+   "fromList": [
+    {
+     "title": "Terraform tutorials (HashiCorp)",
+     "url": "https://developer.hashicorp.com/terraform/tutorials"
+    }
+   ],
+   "watch": [],
+   "readOrDo": [
+    "Do the Terraform get-started track"
+   ],
+   "project": "Write Terraform that creates your app's database and server from scratch."
+  },
+  {
+   "id": "devops",
+   "name": "Agentic DevOps",
+   "tier": 3,
+   "group": "plat",
+   "hours": 12,
+   "pre": [
+    "iac",
+    "agent"
+   ],
+   "what": "Put coding agents into the build and release pipeline, with people still in charge.",
+   "ideas": [
+    "Agents that review pull requests",
+    "Agents that fix failing tests",
+    "Secrets and permissions for agents in CI",
+    "Human approval before merge or deploy"
+   ],
+   "fromList": [
+    {
+     "title": "Claude Code GitHub Actions (Claude docs)",
+     "url": "https://docs.claude.com/en/docs/claude-code/github-actions"
+    },
+    {
+     "title": "Hooks (Claude Code docs)",
+     "url": "https://docs.claude.com/en/docs/claude-code/hooks"
+    }
+   ],
+   "watch": [],
+   "readOrDo": [
+    "Add an agent that reviews every pull request in one of your repos"
+   ],
+   "project": "Set up a pipeline where an agent drafts a fix for a failing test and opens a pull request for a person to approve."
+  },
+  {
+   "id": "llm",
+   "name": "LLM APIs and prompting",
+   "tier": 3,
+   "group": "ai",
+   "hours": 15,
+   "pre": [
+    "deploy"
+   ],
+   "what": "Most new FDE roles build on LLMs. Start by calling a model well.",
+   "ideas": [
+    "Messages, system prompts and temperature",
+    "Structured output",
+    "Prompt design",
+    "Cost and latency"
+   ],
+   "fromList": [
+    {
+     "title": "Prompt engineering overview (Claude docs)",
+     "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview"
+    },
+    {
+     "title": "Anthropic courses (GitHub)",
+     "url": "https://github.com/anthropics/courses"
+    },
+    {
+     "title": "OpenAI Cookbook",
+     "url": "https://cookbook.openai.com/"
+    }
+   ],
+   "watch": [
+    {
+     "title": "[1hr Talk] Intro to Large Language Models",
+     "url": "https://www.youtube.com/watch?v=zjkBMFhNj_g"
+    }
+   ],
+   "readOrDo": [
+    "Do the Anthropic API fundamentals course"
+   ],
+   "project": "Build a tool that turns a customer's free-text requests into structured tickets.",
+   "note": "The AI Skill Tree goes deeper on how these models work."
+  },
+  {
+   "id": "ctx",
+   "name": "Context engineering",
+   "tier": 3,
+   "group": "ai",
+   "hours": 10,
+   "pre": [
+    "llm"
+   ],
+   "what": "Decide what goes into the model's context window, and what stays out.",
+   "ideas": [
+    "System prompts, tools and examples as context",
+    "Loading data only when it is needed",
+    "Summarizing long runs (compaction)",
+    "Notes and memory files the agent keeps"
+   ],
+   "fromList": [
+    {
+     "title": "Effective context engineering for AI agents (Anthropic)",
+     "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+    }
+   ],
+   "watch": [],
+   "readOrDo": [
+    "Take one long agent run and cut its context in half without losing quality"
+   ],
+   "project": "Give an agent a memory file and a summary step, and show it finishes a long task it failed before."
+  },
+  {
+   "id": "rag",
+   "name": "Retrieval (RAG)",
+   "tier": 3,
+   "group": "ai",
+   "hours": 20,
+   "pre": [
+    "llm"
+   ],
+   "what": "Let the model answer from the customer's own documents.",
+   "ideas": [
+    "Chunking and embeddings",
+    "Vector and keyword search",
+    "Citing sources",
+    "When retrieval fails"
+   ],
+   "fromList": [
+    {
+     "title": "Effective context engineering for AI agents (Anthropic)",
+     "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+    }
+   ],
+   "watch": [
+    {
+     "title": "What is Retrieval-Augmented Generation (RAG)?",
+     "url": "https://www.youtube.com/watch?v=T-D1OfcDW1M"
+    }
+   ],
+   "readOrDo": [
+    "Build a Q&A bot over one set of PDFs"
+   ],
+   "project": "Build a Q&A tool over an organization's policy documents that cites the page it used."
+  },
+  {
+   "id": "agent",
+   "name": "Agents and tool use",
+   "tier": 3,
+   "group": "ai",
+   "hours": 25,
+   "pre": [
+    "llm"
+   ],
+   "what": "Let the model take actions in the customer's systems, safely.",
+   "ideas": [
+    "Tool definitions",
+    "Workflows vs agents",
+    "Model Context Protocol (MCP)",
+    "Guardrails and human approval"
+   ],
+   "fromList": [
+    {
+     "title": "Building effective agents (Anthropic)",
+     "url": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "title": "Model Context Protocol",
+     "url": "https://modelcontextprotocol.io/"
+    }
+   ],
+   "watch": [],
+   "readOrDo": [
+    "Build an agent that calls two of your own API endpoints as tools"
+   ],
+   "project": "Build an agent that reads a request, looks up data in your API and drafts a reply for a human to approve."
+  },
+  {
+   "id": "mcp",
+   "name": "MCP (Model Context Protocol)",
+   "tier": 3,
+   "group": "ai",
+   "hours": 10,
+   "pre": [
+    "agent"
+   ],
+   "what": "The standard way to connect a model to a customer's tools and data.",
+   "ideas": [
+    "Servers, clients and hosts",
+    "Tools, resources and prompts",
+    "Local and remote servers",
+    "Sign-in and permissions for a server"
+   ],
+   "fromList": [
+    {
+     "title": "MCP specification",
+     "url": "https://modelcontextprotocol.io/specification"
+    },
+    {
+     "title": "Build an MCP server",
+     "url": "https://modelcontextprotocol.io/docs/develop/build-server"
+    }
+   ],
+   "watch": [],
+   "readOrDo": [
+    "Build an MCP server for one internal system"
+   ],
+   "project": "Build an MCP server that lets an agent read and update records in a customer's system, with read-only and write tools kept apart."
+  },
+  {
+   "id": "flow",
+   "name": "AI workflow automation",
+   "tier": 3,
+   "group": "ai",
+   "hours": 10,
+   "pre": [
+    "llm",
+    "integ"
+   ],
+   "what": "Use an LLM as one step in a fixed business process, like sorting requests or drafting reports.",
+   "ideas": [
+    "Workflows vs agents",
+    "Triggers and schedules",
+    "No-code tools vs code",
+    "Retries, logs and a human check"
+   ],
+   "fromList": [
+    {
+     "title": "Building effective agents (Anthropic)",
+     "url": "https://www.anthropic.com/engineering/building-effective-agents"
+    },
+    {
+     "title": "n8n docs",
+     "url": "https://docs.n8n.io/"
+    }
+   ],
+   "watch": [],
+   "readOrDo": [
+    "Automate one weekly task you do by hand today"
+   ],
+   "project": "Build a workflow that reads new requests from a form, sorts them with an LLM and sends each to the right person."
+  },
+  {
+   "id": "multi",
+   "name": "Multi-agent orchestration",
+   "tier": 3,
+   "group": "ai",
+   "hours": 15,
+   "pre": [
+    "agent",
+    "ctx"
+   ],
+   "what": "Split a big task across several agents, and know when one agent is enough.",
+   "ideas": [
+    "Orchestrator and subagents",
+    "Passing context between agents",
+    "Running agents in parallel",
+    "Cost and failure modes"
+   ],
+   "fromList": [
+    {
+     "title": "How we built our multi-agent research system (Anthropic)",
+     "url": "https://www.anthropic.com/engineering/multi-agent-research-system"
+    }
+   ],
+   "watch": [],
+   "readOrDo": [
+    "Rebuild one single-agent project as an orchestrator with two subagents, then compare"
+   ],
+   "project": "Build a research assistant where a lead agent splits a question into parts, subagents search in parallel, and the lead writes the answer."
+  },
+  {
+   "id": "harness",
+   "name": "Harness engineering",
+   "tier": 3,
+   "group": "ai",
+   "hours": 20,
+   "pre": [
+    "agent",
+    "ctx"
+   ],
+   "what": "Build the loop, tools and rules around a model that turn it into a working agent.",
+   "ideas": [
+    "The agent loop",
+    "Tool design",
+    "Permissions, hooks and sandboxes",
+    "Long tasks: checkpoints and progress files"
+   ],
+   "fromList": [
+    {
+     "title": "Effective harnesses for long-running agents (Anthropic)",
+     "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents"
+    },
+    {
+     "title": "Writing effective tools for agents (Anthropic)",
+     "url": "https://www.anthropic.com/engineering/writing-tools-for-agents"
+    },
+    {
+     "title": "Agent SDK overview (Claude docs)",
+     "url": "https://docs.claude.com/en/docs/agent-sdk/overview"
+    }
+   ],
+   "watch": [],
+   "readOrDo": [
+    "Write a small agent loop from scratch, then rebuild it with the Agent SDK"
+   ],
+   "project": "Build an agent with the Agent SDK that works on a task for an hour, saves its progress and asks before risky actions."
+  },
+  {
+   "id": "evals",
+   "name": "Evals and observability",
+   "tier": 3,
+   "group": "ai",
+   "hours": 15,
+   "pre": [
+    "llm"
+   ],
+   "what": "Prove to the customer that the AI works on their cases, see what it does in production, and catch it when it stops working.",
+   "ideas": [
+    "Test sets from real customer cases",
+    "Code checks and model-graded checks",
+    "Error analysis",
+    "Tracing every model and tool call",
+    "Tracking quality over time"
+   ],
+   "fromList": [
+    {
+     "title": "Your AI Product Needs Evals (Hamel Husain)",
+     "url": "https://hamel.dev/blog/posts/evals/"
+    },
+    {
+     "title": "Langfuse docs",
+     "url": "https://langfuse.com/docs"
+    },
+    {
+     "title": "OpenTelemetry conventions for generative AI",
+     "url": "https://opentelemetry.io/docs/specs/semconv/gen-ai/"
+    }
+   ],
+   "watch": [],
+   "readOrDo": [
+    "Write 50 test cases for one of your LLM projects"
+   ],
+   "project": "Build an eval set for your RAG tool and report its accuracy before and after one change."
+  },
+  {
+   "id": "local",
+   "name": "Local LLM deployment",
+   "tier": 3,
+   "group": "ai",
+   "hours": 10,
+   "pre": [
+    "llm",
+    "cloud"
+   ],
+   "what": "Run open-weight models on the customer's own machines when data cannot leave.",
+   "ideas": [
+    "Open-weight models and licenses",
+    "Quantization and model size",
+    "Ollama, llama.cpp and vLLM",
+    "GPU memory and hardware sizing"
+   ],
+   "fromList": [
+    {
+     "title": "Ollama",
+     "url": "https://github.com/ollama/ollama"
+    },
+    {
+     "title": "llama.cpp",
+     "url": "https://github.com/ggml-org/llama.cpp"
+    },
+    {
+     "title": "vLLM docs",
+     "url": "https://docs.vllm.ai/"
+    }
+   ],
+   "watch": [],
+   "readOrDo": [
+    "Run a model with Ollama on your laptop and call it from your RAG project"
+   ],
+   "project": "Serve an open-weight model with vLLM in Docker and swap it into one of your LLM projects behind the same API."
+  },
+  {
+   "id": "infer",
+   "name": "Inference optimization",
+   "tier": 3,
+   "group": "ai",
+   "hours": 15,
+   "pre": [
+    "local"
+   ],
+   "what": "Make the model faster and cheaper without making it worse.",
+   "ideas": [
+    "Prompt caching",
+    "Batching and streaming",
+    "Quantization and smaller models",
+    "Routing easy requests to a cheaper model"
+   ],
+   "fromList": [
+    {
+     "title": "Prompt caching (Claude docs)",
+     "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-caching"
+    },
+    {
+     "title": "LLM inference optimization (Hugging Face)",
+     "url": "https://huggingface.co/docs/transformers/main/en/llm_optims"
+    }
+   ],
+   "watch": [],
+   "readOrDo": [
+    "Measure cost and latency on one project, then cut one of them by half"
+   ],
+   "project": "Add caching and a cheap-model router to your document assistant and report cost, speed and eval scores before and after."
+  },
+  {
+   "id": "scope",
+   "name": "Scoping and success criteria",
+   "tier": 3,
+   "group": "field",
+   "hours": 10,
+   "pre": [
+    "deploy"
+   ],
+   "what": "Agree on what done looks like before you build, so the pilot can be judged.",
+   "ideas": [
+    "Turn a problem into a small first release",
+    "Measurable success criteria",
+    "Say no to scope creep",
+    "Timelines with buffers"
+   ],
+   "fromList": [],
+   "watch": [],
+   "readOrDo": [
+    "Write a scope doc for each project above"
+   ],
+   "project": "Write a two-week pilot plan with three measurable success criteria."
+  },
+  {
+   "id": "demo",
+   "name": "Demos and workshops",
+   "tier": 3,
+   "group": "field",
+   "hours": 10,
+   "pre": [
+    "deploy"
+   ],
+   "what": "Show the product working on the customer's own data, and teach their team to use it.",
+   "ideas": [
+    "Demo on real data, not slides",
+    "Run a hands-on workshop",
+    "Handle live questions",
+    "Follow up in writing"
+   ],
+   "fromList": [],
+   "watch": [],
+   "readOrDo": [
+    "Record a five-minute demo of one project"
+   ],
+   "project": "Run a 30-minute workshop for three people on a tool you built."
+  },
+  {
+   "id": "mgmt",
+   "name": "Stakeholder and project management",
+   "tier": 3,
+   "group": "field",
+   "hours": 15,
+   "pre": [
+    "deploy"
+   ],
+   "what": "Keep the customer's leaders, users and IT aligned while you ship.",
+   "ideas": [
+    "Map stakeholders and what each cares about",
+    "Weekly status updates",
+    "Escalate early",
+    "Manage change for end users"
+   ],
+   "fromList": [],
+   "watch": [],
+   "readOrDo": [
+    "Write weekly status notes for one project"
+   ],
+   "project": "Run a small project for a real group with weekly written updates.",
+   "note": "Your Odoo rollout across 170 sites and your work on reports to funders use this skill."
+  },
+  {
+   "id": "pilot",
+   "name": "Pilot to production",
+   "tier": 4,
+   "group": "meet",
+   "hours": 30,
+   "pre": [
+    "pipe",
+    "auth",
+    "obs",
+    "scope",
+    "mgmt"
+   ],
+   "what": "Turn a working pilot into something the customer runs every day and pays for.",
+   "ideas": [
+    "Harden what the pilot skipped",
+    "Handover and training",
+    "Measure against the success criteria",
+    "Make the renewal case"
+   ],
+   "fromList": [],
+   "watch": [],
+   "readOrDo": [
+    "Take one project from demo to weekly use"
+   ],
+   "project": "Take one earlier project to real weekly use and write up the results against your success criteria."
+  },
+  {
+   "id": "ai_ship",
+   "name": "Ship an AI system at a customer",
+   "tier": 4,
+   "group": "meet",
+   "hours": 30,
+   "pre": [
+    "rag",
+    "agent",
+    "evals",
+    "auth"
+   ],
+   "what": "Put an LLM system into production with a customer's data, security rules and quality bar.",
+   "ideas": [
+    "Evals as the acceptance test",
+    "Access control on retrieved data",
+    "Human review where errors are costly",
+    "Cost and latency budgets"
+   ],
+   "fromList": [],
+   "watch": [],
+   "readOrDo": [
+    "Combine your RAG, agent and evals projects into one system"
+   ],
+   "project": "Deploy a document assistant with sign-in, evals and a human approval step."
+  },
+  {
+   "id": "product",
+   "name": "Feed the field back to product",
+   "tier": 4,
+   "group": "meet",
+   "hours": 10,
+   "pre": [
+    "deploy",
+    "demo",
+    "model"
+   ],
+   "what": "Spot what every customer needs and turn your one-off fixes into product features.",
+   "ideas": [
+    "Notice repeated custom work",
+    "Write it up for the product team",
+    "Generalize a fix safely",
+    "Measure reuse across customers"
+   ],
+   "fromList": [],
+   "watch": [],
+   "readOrDo": [
+    "Keep a log of every custom fix you make"
+   ],
+   "project": "Take two similar custom tools you built and merge them into one configurable tool."
+  }
+ ],
+ "paths": {
+  "all": {
+   "name": "All skills",
+   "steps": null,
+   "blurb": ""
+  },
+  "classic": {
+   "name": "Classic FDE (data platforms)",
+   "steps": [
+    "py",
+    "sql",
+    "cli",
+    "web",
+    "comm",
+    "dataw",
+    "backend",
+    "cloud",
+    "disc",
+    "deploy",
+    "model",
+    "pipe",
+    "integ",
+    "auth",
+    "obs",
+    "scope",
+    "mgmt",
+    "pilot"
+   ],
+   "blurb": "The Palantir-style role: integrate a customer's data, build on top of it, and own the deployment."
+  },
+  "aife": {
+   "name": "AI FDE (LLM companies)",
+   "steps": [
+    "py",
+    "web",
+    "cli",
+    "comm",
+    "backend",
+    "front",
+    "cloud",
+    "disc",
+    "deploy",
+    "llm",
+    "rag",
+    "agent",
+    "evals",
+    "auth",
+    "demo",
+    "scope",
+    "ai_ship"
+   ],
+   "blurb": "The newer role at AI labs and AI startups: build LLM systems with each customer and prove they work."
+  },
+  "agentic": {
+   "name": "Agentic AI engineer",
+   "steps": [
+    "py",
+    "web",
+    "cli",
+    "comm",
+    "spec",
+    "backend",
+    "cloud",
+    "deploy",
+    "llm",
+    "ctx",
+    "rag",
+    "agent",
+    "mcp",
+    "flow",
+    "multi",
+    "harness",
+    "evals",
+    "local",
+    "infer",
+    "iac",
+    "devops",
+    "ai_ship"
+   ],
+   "blurb": "The 12 skills on the agentic AI engineer list: agents, context, MCP, multi-agent work, RAG, evals, harnesses, local models, automation, inference, specs and agentic DevOps."
+  },
+  "you": {
+   "name": "From your background",
+   "steps": [
+    "py",
+    "sql",
+    "web",
+    "cli",
+    "dataw",
+    "backend",
+    "cloud",
+    "deploy",
+    "integ",
+    "llm",
+    "rag",
+    "agent",
+    "evals",
+    "ai_ship"
+   ],
+   "blurb": "You already scope rollouts, manage stakeholders and report to funders. This path is the engineering half. Mark the customer skills as known."
+  }
+ },
+ "resources": [
+  {
+   "name": "What are Forward Deployed Engineers, and why are they so in demand? (The Pragmatic Engineer)",
+   "url": "https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers",
+   "what": "Long article on what FDEs do and which companies hire them.",
+   "where": "Trunk: Deploy at a customer.",
+   "ids": [
+    "deploy"
+   ]
+  },
+  {
+   "name": "Building effective agents (Anthropic)",
+   "url": "https://www.anthropic.com/engineering/building-effective-agents",
+   "what": "Short guide to workflow and agent patterns that work in practice.",
+   "where": "Applied AI branch: Agents.",
+   "ids": [
+    "agent",
+    "ai_ship"
+   ]
+  },
+  {
+   "name": "Your AI Product Needs Evals (Hamel Husain)",
+   "url": "https://hamel.dev/blog/posts/evals/",
+   "what": "How to build evals from real failures.",
+   "where": "Applied AI branch: Evals.",
+   "ids": [
+    "evals"
+   ]
+  },
+  {
+   "name": "The Missing Semester of Your CS Education (MIT)",
+   "url": "https://missing.csail.mit.edu/",
+   "what": "Free lectures on the shell, Git, editors and debugging.",
+   "where": "Foundations: Git and the command line.",
+   "ids": [
+    "cli"
+   ]
+  },
+  {
+   "name": "The Mom Test (book site)",
+   "url": "http://momtestbook.com/",
+   "what": "Short book on asking customers questions that get honest answers.",
+   "where": "Customer work: discovery.",
+   "ids": [
+    "disc",
+    "scope"
+   ]
+  },
+  {
+   "name": "Designing Data-Intensive Applications (book site)",
+   "url": "https://dataintensive.net/",
+   "what": "The standard book on data systems. Read it chapter by chapter.",
+   "where": "Data integration branch.",
+   "ids": [
+    "model",
+    "pipe",
+    "integ"
+   ]
+  }
+ ]
+}
