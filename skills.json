@@ -438,6 +438,22 @@
     {
      "title": "MIT 6.7960, Lec 04: architectures, grids",
      "url": "https://www.youtube.com/playlist?list=PLUl4u3cNGP63URZnh5iqBzDTDYPUTQT-8"
+    },
+    {
+     "title": "Dive into Deep Learning, Chapter 7: Convolutional Neural Networks",
+     "url": "https://d2l.ai/chapter_convolutional-neural-networks/index.html"
+    },
+    {
+     "title": "Dive into Deep Learning, Chapter 8: Modern CNNs (ResNet and others)",
+     "url": "https://d2l.ai/chapter_convolutional-modern/index.html"
+    },
+    {
+     "title": "CS231n notes: Convolutional Neural Networks",
+     "url": "https://cs231n.github.io/convolutional-networks/"
+    },
+    {
+     "title": "Hugging Face CV Course, Unit 2: Convolutional Neural Networks",
+     "url": "https://github.com/huggingface/computer-vision-course/tree/main/chapters/en/unit2"
     }
    ],
    "watch": [
@@ -627,6 +643,10 @@
     {
      "title": "MIT 6.801 Machine Vision (classical, no deep learning): Lecture 11 edge detection, Lecture 12 blob analysis, Lecture 16 fast convolution",
      "url": "https://www.youtube.com/playlist?list=PLUl4u3cNGP63pfpS1gV5P9tDxxL_e4W8O"
+    },
+    {
+     "title": "Hugging Face CV Course, Unit 1: Fundamentals",
+     "url": "https://github.com/huggingface/computer-vision-course/tree/main/chapters/en/unit1"
     }
    ],
    "watch": [
@@ -674,6 +694,18 @@
     {
      "title": "MIT 6.7960, Lec 18 to 19: transfer learning, models and data",
      "url": "https://www.youtube.com/playlist?list=PLUl4u3cNGP63URZnh5iqBzDTDYPUTQT-8"
+    },
+    {
+     "title": "CS231n notes: Image Classification",
+     "url": "https://cs231n.github.io/classification/"
+    },
+    {
+     "title": "Dive into Deep Learning, Chapter 14: Computer Vision (augmentation, fine-tuning)",
+     "url": "https://d2l.ai/chapter_computer-vision/index.html"
+    },
+    {
+     "title": "Practical ML for Computer Vision, Chapter 3: Image vision models",
+     "url": "https://github.com/GoogleCloudPlatform/practical-ml-vision-book/tree/master/03_image_models"
     }
    ],
    "watch": [
@@ -715,6 +747,18 @@
     {
      "title": "MIT 6.801 Machine Vision, Lecture 13: object detection, recognition, pose",
      "url": "https://www.youtube.com/playlist?list=PLUl4u3cNGP63pfpS1gV5P9tDxxL_e4W8O"
+    },
+    {
+     "title": "Dive into Deep Learning, Chapter 14: Computer Vision (object detection)",
+     "url": "https://d2l.ai/chapter_computer-vision/index.html"
+    },
+    {
+     "title": "Hugging Face CV Course, Unit 6: Basic CV Tasks",
+     "url": "https://github.com/huggingface/computer-vision-course/tree/main/chapters/en/unit6"
+    },
+    {
+     "title": "Practical ML for Computer Vision, Chapter 4: Object detection and segmentation",
+     "url": "https://github.com/GoogleCloudPlatform/practical-ml-vision-book/tree/master/04_detect_segment"
     }
    ],
    "watch": [
@@ -749,6 +793,18 @@
     {
      "title": "CS231N 2025, Lecture 9: object detection, image segmentation, visualizing",
      "url": "https://www.youtube.com/playlist?list=PLoROMvodv4rOmsNzYBMe0gJY2XS8AQg16"
+    },
+    {
+     "title": "Dive into Deep Learning, Chapter 14: Computer Vision (semantic segmentation)",
+     "url": "https://d2l.ai/chapter_computer-vision/index.html"
+    },
+    {
+     "title": "Hugging Face CV Course, Unit 6: Basic CV Tasks",
+     "url": "https://github.com/huggingface/computer-vision-course/tree/main/chapters/en/unit6"
+    },
+    {
+     "title": "Practical ML for Computer Vision, Chapter 4: Object detection and segmentation",
+     "url": "https://github.com/GoogleCloudPlatform/practical-ml-vision-book/tree/master/04_detect_segment"
     }
    ],
    "watch": [
@@ -780,7 +836,12 @@
     "Self-supervised pretraining such as DINO",
     "When CNNs still win: small data and small devices"
    ],
-   "fromList": [],
+   "fromList": [
+    {
+     "title": "Hugging Face CV Course, Unit 3: Vision Transformers",
+     "url": "https://github.com/huggingface/computer-vision-course/tree/main/chapters/en/unit3"
+    }
+   ],
    "watch": [
     {
      "title": "An Image is Worth 16x16 Words, paper explained (Yannic Kilcher)",
@@ -821,6 +882,10 @@
     {
      "title": "MIT 6.S191 (2020): Neural Rendering",
      "url": "https://www.youtube.com/playlist?list=PLtBw6njQRU-rwp5__7C0oIVt26ZgjG9NI"
+    },
+    {
+     "title": "Hugging Face CV Course, Unit 8: 3D Vision, Scene Rendering and Reconstruction",
+     "url": "https://github.com/huggingface/computer-vision-course/tree/main/chapters/en/unit8"
     }
    ],
    "watch": [
@@ -1958,6 +2023,184 @@
     "vit",
     "mdp",
     "drl"
+   ]
+  },
+  {
+   "name": "Dive into Deep Learning (D2L), GitHub book",
+   "url": "https://github.com/d2l-ai/d2l-en",
+   "what": "Free book with runnable PyTorch code. Read it at d2l.ai. Chapters 7 and 8 cover CNNs. Chapter 14 covers computer vision: augmentation, fine-tuning, object detection, semantic segmentation and style transfer.",
+   "where": "Tier 3 (CNNs) and the vision branch.",
+   "ids": [
+    "cnn",
+    "cls",
+    "det",
+    "segm"
+   ]
+  },
+  {
+   "name": "Stanford CS231n course notes, GitHub site",
+   "url": "https://github.com/cs231n/cs231n.github.io",
+   "what": "Short, clear notes that build image classification and CNNs from scratch. Read them at cs231n.github.io.",
+   "where": "Tier 3 (CNNs) and image classification.",
+   "ids": [
+    "cnn",
+    "cls"
+   ]
+  },
+  {
+   "name": "Hugging Face Computer Vision Course, GitHub book",
+   "url": "https://github.com/huggingface/computer-vision-course",
+   "what": "Free community course in 13 units: fundamentals, CNNs, vision transformers, multimodal and generative models, basic CV tasks, video, 3D vision, optimization, zero-shot CV and ethics.",
+   "where": "The whole vision branch.",
+   "ids": [
+    "img",
+    "cnn",
+    "det",
+    "segm",
+    "vit",
+    "v3d"
+   ]
+  },
+  {
+   "name": "Practical Machine Learning for Computer Vision (O'Reilly), notebooks",
+   "url": "https://github.com/GoogleCloudPlatform/practical-ml-vision-book",
+   "what": "One folder of notebooks per chapter, from image models to detection, segmentation, training, deploying and MLOps. The notebooks are free. The book text is not.",
+   "where": "Image classification, object detection, segmentation.",
+   "ids": [
+    "cls",
+    "det",
+    "segm"
+   ]
+  },
+  {
+   "name": "AI Engineering (Chip Huyen), book resources",
+   "url": "https://github.com/chiphuyen/aie-book",
+   "what": "Resources for AI engineers and supporting material for the book AI Engineering (Chip Huyen, 2025).",
+   "where": "NLP and LLMs branch: prompting, RAG, agents, fine-tuning; shipping models.",
+   "ids": [
+    "llm",
+    "rag",
+    "agent",
+    "ft",
+    "deploy"
+   ]
+  },
+  {
+   "name": "AI for Beginners (Microsoft)",
+   "url": "https://github.com/microsoft/AI-For-Beginners",
+   "what": "12-week course, 24 lessons, covering classic AI, neural networks, computer vision and NLP.",
+   "where": "Tiers 2 and 3, plus the vision and NLP branches.",
+   "ids": [
+    "sup",
+    "nn",
+    "cnn",
+    "seq",
+    "tf"
+   ]
+  },
+  {
+   "name": "AI Engineering from Scratch (rohitg00)",
+   "url": "https://github.com/rohitg00/ai-engineering-from-scratch",
+   "what": "Course repo: learn AI engineering, build it, ship it.",
+   "where": "NLP and LLMs branch; shipping models.",
+   "ids": [
+    "llm",
+    "rag",
+    "agent",
+    "deploy"
+   ]
+  },
+  {
+   "name": "Learn AI Engineering (ashishps1)",
+   "url": "https://github.com/ashishps1/learn-ai-engineering",
+   "what": "Roadmap of resources for AI engineering, tied to the AlgoMaster course roadmap.",
+   "where": "NLP and LLMs branch.",
+   "ids": [
+    "llm",
+    "rag",
+    "agent"
+   ]
+  },
+  {
+   "name": "Generative AI for Beginners (Microsoft)",
+   "url": "https://github.com/microsoft/generative-ai-for-beginners",
+   "what": "21 lessons on building with generative AI.",
+   "where": "NLP and LLMs branch: prompting, RAG, agents, fine-tuning.",
+   "ids": [
+    "llm",
+    "rag",
+    "agent",
+    "ft"
+   ]
+  },
+  {
+   "name": "Build a Large Language Model From Scratch (Sebastian Raschka)",
+   "url": "https://github.com/rasbt/LLMs-from-scratch",
+   "what": "Code for the book: build a ChatGPT-like LLM in PyTorch step by step, chapter by chapter.",
+   "where": "The transformer, tokens and embeddings, pretrained language models, fine-tuning.",
+   "ids": [
+    "attn",
+    "tf",
+    "tok",
+    "lm",
+    "ft"
+   ]
+  },
+  {
+   "name": "Awesome LLM Apps (Shubham Saboo)",
+   "url": "https://github.com/Shubhamsaboo/awesome-llm-apps",
+   "what": "100+ free, open source AI agents, agent skills and RAG apps to copy and run.",
+   "where": "NLP and LLMs branch: RAG, agents.",
+   "ids": [
+    "rag",
+    "agent",
+    "llm"
+   ]
+  },
+  {
+   "name": "Mathematics for ML (DAIR.AI)",
+   "url": "https://github.com/dair-ai/Mathematics-for-ML",
+   "what": "A collection of resources to learn the math for machine learning.",
+   "where": "Foundations: linear algebra, calculus, probability.",
+   "ids": [
+    "la",
+    "calc",
+    "prob"
+   ]
+  },
+  {
+   "name": "500 AI, ML, DL, CV and NLP projects with code",
+   "url": "https://github.com/ashishpatel26/500-AI-Machine-learning-Deep-learning-Computer-vision-NLP-Projects-with-code",
+   "what": "A long list of project ideas with code, across machine learning, computer vision and NLP.",
+   "where": "First projects for many skills.",
+   "ids": [
+    "sup",
+    "cnn",
+    "cls",
+    "det",
+    "lm"
+   ]
+  },
+  {
+   "name": "LearnOpenCV (Satya Mallick)",
+   "url": "https://github.com/spmallick/learnopencv",
+   "what": "C++ and Python code for the LearnOpenCV tutorials.",
+   "where": "Vision branch: classical CV, detection, segmentation.",
+   "ids": [
+    "img",
+    "cls",
+    "det",
+    "segm"
+   ]
+  },
+  {
+   "name": "System prompts and models of AI tools",
+   "url": "https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools",
+   "what": "Collected system prompts and internal tool definitions of AI coding tools such as Cursor, Devin, Windsurf and v0.",
+   "where": "NLP and LLMs branch: prompting, agents.",
+   "ids": [
+    "llm",
+    "agent"
    ]
   }
  ]
